@@ -115,12 +115,12 @@ export default function IntroOverlay({ onComplete }) {
     <aside
       aria-label="System Boot Introduction"
       aria-modal="true"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B1220] select-none transition-opacity duration-300 p-4 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#060B16] select-none transition-opacity duration-300 p-4 ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       {/* Background Decorative Ambient Radial Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(103,212,237,0.10),transparent_65%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.12),rgba(129,140,248,0.05)_40%,transparent_70%)] pointer-events-none" />
 
       {/* Top Bar: Skip Intro Button */}
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30">
@@ -128,7 +128,7 @@ export default function IntroOverlay({ onComplete }) {
           ref={skipButtonRef}
           type="button"
           onClick={handleDismiss}
-          className="px-4 py-2 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#162338] text-xs font-mono text-[#CBD5E1] hover:text-[#F1F5F9] transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#67D4ED]"
+          className="px-4 py-2 rounded-full border border-slate-700/80 bg-[#0F172A]/75 hover:bg-[#0F172A] text-xs font-mono text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#38BDF8]/45 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#38BDF8]"
           aria-label="Skip Introduction and proceed to portfolio"
         >
           <span>Skip Intro ⏭</span>
@@ -144,8 +144,8 @@ export default function IntroOverlay({ onComplete }) {
            ========================================================================= */}
         <div className="flex flex-col items-center text-center">
           {/* Circular Profile Portrait */}
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-[#67D4ED] shadow-[0_0_24px_rgba(103,212,237,0.35)] overflow-hidden bg-[#0B1220] p-0.5 transition-all duration-500">
-            <div className="w-full h-full rounded-full overflow-hidden bg-[#0B1220] flex items-center justify-center">
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-[#38BDF8] shadow-[0_0_24px_rgba(56,189,248,0.35)] overflow-hidden bg-[#060B16] p-0.5 transition-all duration-500">
+            <div className="w-full h-full rounded-full overflow-hidden bg-[#060B16] flex items-center justify-center">
               {!imgFailed ? (
                 <img
                   src={profilePhoto}
@@ -154,7 +154,7 @@ export default function IntroOverlay({ onComplete }) {
                   onError={() => setImgFailed(true)}
                 />
               ) : (
-                <span className="font-extrabold text-2xl font-mono tracking-wider text-[#67D4ED]">
+                <span className="font-extrabold text-2xl font-mono tracking-wider text-[#38BDF8]">
                   KW
                 </span>
               )}
@@ -162,7 +162,7 @@ export default function IntroOverlay({ onComplete }) {
           </div>
 
           {/* Full Name */}
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#F1F5F9] tracking-tight leading-tight mt-3">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#F8FAFC] tracking-tight leading-tight mt-3">
             {personalInfo.name}
           </h2>
 
@@ -277,16 +277,16 @@ export default function IntroOverlay({ onComplete }) {
             <div
               className={`w-7 h-7 rounded-full border transition-all duration-500 flex items-center justify-center ${
                 activeStep >= 1
-                  ? 'border-[#67D4ED] bg-[#162338] shadow-[0_0_12px_rgba(103,212,237,0.6)]'
-                  : 'border-[#2A3B52] bg-[#162338]/40'
+                  ? 'border-[#38BDF8] bg-[#0F172A] shadow-[0_0_12px_rgba(56,189,248,0.6)]'
+                  : 'border-slate-800 bg-[#0F172A]/40'
               }`}
             >
               <div
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${
                   activeStep >= 4
-                    ? 'bg-[#67D4ED] scale-125 shadow-[0_0_8px_#67D4ED]'
+                    ? 'bg-[#38BDF8] scale-125 shadow-[0_0_8px_#38BDF8]'
                     : activeStep >= 1
-                    ? 'bg-[#67D4ED]'
+                    ? 'bg-[#38BDF8]'
                     : 'bg-[#94A3B8]/60'
                 }`}
               />
@@ -306,15 +306,15 @@ export default function IntroOverlay({ onComplete }) {
                 <div
                   className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-sm border transition-all duration-300 ${
                     isNodeActive
-                      ? 'bg-[#162338] text-[#67D4ED] border-[#67D4ED] shadow-[0_0_14px_rgba(103,212,237,0.45)] scale-105'
-                      : 'bg-[#162338]/60 text-[#94A3B8] border-[#2A3B52]'
+                      ? 'bg-[#0F172A] text-[#38BDF8] border-[#38BDF8] shadow-[0_0_14px_rgba(56,189,248,0.45)] scale-105'
+                      : 'bg-[#0F172A]/60 text-[#94A3B8] border-slate-800'
                   }`}
                 >
                   <i className={`bi ${node.icon}`} />
                 </div>
                 <span
                   className={`text-[10px] font-mono tracking-wider uppercase mt-1 transition-colors duration-200 ${
-                    isNodeActive ? 'text-[#67D4ED] font-bold' : 'text-[#94A3B8] font-medium'
+                    isNodeActive ? 'text-[#38BDF8] font-bold' : 'text-[#94A3B8] font-medium'
                   }`}
                 >
                   {node.name}
@@ -331,12 +331,12 @@ export default function IntroOverlay({ onComplete }) {
         <div className="mt-5 sm:mt-6 min-h-[2.5rem] flex flex-col items-center justify-center text-center px-4 z-10">
           {activeStep < 5 ? (
             <div className="flex items-center gap-2 font-mono text-xs text-[#CBD5E1]">
-              <span className="w-2 h-2 rounded-full bg-[#67D4ED] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
               <span>KW System Boot: Initializing modules...</span>
             </div>
           ) : (
             <div className="text-center">
-              <p className="text-base sm:text-lg font-mono font-bold text-[#67D4ED] tracking-wide drop-shadow-[0_0_10px_rgba(103,212,237,0.5)]">
+              <p className="text-base sm:text-lg font-mono font-bold bg-gradient-to-r from-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent tracking-wide drop-shadow-[0_0_10px_rgba(56,189,248,0.35)]">
                 Welcome to my portfolio.
               </p>
             </div>

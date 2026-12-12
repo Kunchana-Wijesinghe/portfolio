@@ -148,18 +148,18 @@ export default function Projects({ onModalStateChange }) {
   }, [activeModalProject, handleCloseModal])
 
   return (
-    <section id="portfolio" className="py-24 sm:py-32 relative bg-section-alt border-t border-[#2A3B52] overflow-hidden">
+    <section id="portfolio" className="py-24 sm:py-32 relative bg-section-alt border-t border-slate-800/80 overflow-hidden">
       {/* Background Watermark */}
       <div className="section-watermark">PROJECTS</div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#67D4ED] tracking-widest uppercase mb-3 px-3 py-1 rounded-full bg-[#162338]/60 border border-[#2A3B52]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#67D4ED]" />
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>05 / Selected Implementations</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F1F5F9] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
             Featured Projects
           </h2>
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-4 leading-relaxed">
@@ -176,8 +176,8 @@ export default function Projects({ onModalStateChange }) {
               onClick={() => setSelectedCategory(cat.value)}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                 selectedCategory === cat.value
-                  ? 'bg-[#67D4ED] text-[#0B1220] font-bold shadow-md'
-                  : 'glass-card text-[#CBD5E1] hover:text-[#F1F5F9] hover:border-[#67D4ED]/40'
+                  ? 'bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#060B16] font-bold shadow-[0_0_20px_rgba(56,189,248,0.3)]'
+                  : 'glass-card text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#38BDF8]/40'
               }`}
             >
               {cat.label}
@@ -195,12 +195,15 @@ export default function Projects({ onModalStateChange }) {
               return (
                 <div
                   key={project.id}
-                  className="glass-card rounded-2xl p-6 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:border-[#67D4ED]/40 hover:-translate-y-1 relative h-full"
+                  className="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group hover:-translate-y-1.5 relative h-full overflow-hidden"
                 >
+                  {/* Subtle Top Gradient Accent Line */}
+                  <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#38BDF8]/70 to-[#818CF8]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+
                   {/* Card Top: Category Pill, Project Number, Title, Role, Description */}
                   <div className="flex-1 flex flex-col">
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] uppercase tracking-wider font-bold text-[#67D4ED] bg-[#0B1220]/60 px-2.5 py-0.5 rounded-full border border-[#2A3B52]">
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <span className="text-[11px] uppercase tracking-wider font-bold text-[#38BDF8] bg-[#38BDF8]/10 px-2.5 py-0.5 rounded-full border border-[#38BDF8]/25">
                         {project.category}
                       </span>
                       <span className="text-xs font-mono font-bold text-[#94A3B8]">
@@ -209,12 +212,12 @@ export default function Projects({ onModalStateChange }) {
                     </div>
 
                     {/* Project Title */}
-                    <h3 className="text-xl font-bold text-[#F1F5F9] group-hover:text-[#67D4ED] transition-colors leading-snug">
+                    <h3 className="text-xl font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors leading-snug">
                       {project.title}
                     </h3>
 
                     {/* Concise, fully visible card-only role label */}
-                    <p className="text-xs font-semibold text-[#67D4ED] mt-1.5 leading-snug">
+                    <p className="text-xs font-semibold text-[#7DD3FC] mt-1.5 leading-snug">
                       {cardRoleLabels[project.id] || project.role}
                     </p>
 
@@ -225,19 +228,19 @@ export default function Projects({ onModalStateChange }) {
                   </div>
 
                   {/* Card Bottom: Technology Tags & Action Links */}
-                  <div className="pt-4 border-t border-[#2A3B52] mt-5 space-y-3.5">
+                  <div className="pt-4 border-t border-slate-800/90 mt-5 space-y-3.5">
                     {/* Compact Technology Tags (up to 4 prioritized chips) */}
                     <div className="flex flex-wrap gap-1.5 min-h-[44px] items-start">
                       {techs.map((tech) => (
                         <span
                           key={tech}
-                          className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#0B1220]/60 border border-[#2A3B52] text-[#CBD5E1]"
+                          className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#060B16]/75 border border-slate-800 text-[#CBD5E1] group-hover:border-slate-700 transition-colors"
                         >
                           {tech}
                         </span>
                       ))}
                       {remainingCount > 0 && (
-                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#0B1220]/60 text-[#94A3B8]">
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#060B16]/75 border border-slate-800/60 text-[#94A3B8]">
                           +{remainingCount}
                         </span>
                       )}
@@ -248,7 +251,7 @@ export default function Projects({ onModalStateChange }) {
                       <button
                         type="button"
                         onClick={(e) => handleOpenModal(project, e)}
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#67D4ED] hover:text-[#A5ECF9] group/btn transition-colors cursor-pointer py-1"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#38BDF8] hover:text-[#7DD3FC] group/btn transition-colors cursor-pointer py-1"
                       >
                         <span>View Details</span>
                         <i className="bi bi-arrow-right group-hover/btn:translate-x-1 transition-transform" />
@@ -258,10 +261,10 @@ export default function Projects({ onModalStateChange }) {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#F1F5F9] px-3 py-1.5 rounded-lg bg-[#0B1220]/60 border border-[#2A3B52] hover:border-[#67D4ED]/40 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#F8FAFC] px-3 py-1.5 rounded-lg bg-[#060B16]/75 border border-slate-800 hover:border-[#38BDF8]/45 hover:bg-[#0F172A] transition-all"
                         aria-label={`GitHub repository for ${project.title}`}
                       >
-                        <i className="bi bi-github project-github-icon text-base text-[#67D4ED]" aria-hidden="true" />
+                        <i className="bi bi-github project-github-icon text-base text-[#38BDF8]" aria-hidden="true" />
                         <span>GitHub</span>
                       </a>
                     </div>
@@ -277,15 +280,15 @@ export default function Projects({ onModalStateChange }) {
           <div className={allFeatured.length > 0 ? 'mt-12 sm:mt-16' : ''}>
             {/* Subtle "More Projects" Heading */}
             <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#67D4ED]" />
-              <h3 className="text-xs font-mono uppercase tracking-widest text-[#67D4ED] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
+              <h3 className="text-xs font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">
                 More Projects
               </h3>
-              <div className="h-px bg-[#2A3B52] flex-1 ml-2" />
+              <div className="h-px bg-slate-800/90 flex-1 ml-2" />
             </div>
 
             {/* Compact Rows Container */}
-            <div className="divide-y divide-[#2A3B52] border-y border-[#2A3B52] rounded-2xl glass-card overflow-hidden">
+            <div className="divide-y divide-slate-800/90 rounded-2xl glass-card overflow-hidden">
               {displayedMore.map((project) => {
                 const rowTechs = (cardTechnologies[project.id] || project.technologies).slice(0, 3)
                 const rowRemaining = (cardTechnologies[project.id] || project.technologies).length - rowTechs.length
@@ -293,18 +296,18 @@ export default function Projects({ onModalStateChange }) {
                 return (
                   <div
                     key={project.id}
-                    className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6 hover:bg-white/[0.015] transition-colors group"
+                    className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6 hover:bg-white/[0.025] transition-colors group"
                   >
                     {/* Left/Middle: Title & Role, One-line summary */}
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                         <h4
                           onClick={(e) => handleOpenModal(project, e)}
-                          className="text-base sm:text-lg font-bold text-[#F1F5F9] group-hover:text-[#67D4ED] transition-colors cursor-pointer leading-snug"
+                          className="text-base sm:text-lg font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors cursor-pointer leading-snug"
                         >
                           {project.title}
                         </h4>
-                        <span className="text-xs font-semibold text-[#67D4ED]">
+                        <span className="text-xs font-semibold text-[#7DD3FC]">
                           · {cardRoleLabels[project.id] || project.role}
                         </span>
                       </div>
@@ -321,13 +324,13 @@ export default function Projects({ onModalStateChange }) {
                         {rowTechs.map((t) => (
                           <span
                             key={t}
-                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#0B1220]/60 border border-[#2A3B52] text-[#CBD5E1]"
+                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#060B16]/75 border border-slate-800 text-[#CBD5E1]"
                           >
                             {t}
                           </span>
                         ))}
                         {rowRemaining > 0 && (
-                          <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#0B1220]/60 text-[#94A3B8]">
+                          <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#060B16]/75 border border-slate-800/60 text-[#94A3B8]">
                             +{rowRemaining}
                           </span>
                         )}
@@ -338,7 +341,7 @@ export default function Projects({ onModalStateChange }) {
                         <button
                           type="button"
                           onClick={(e) => handleOpenModal(project, e)}
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#67D4ED] hover:text-[#A5ECF9] group/btn transition-colors cursor-pointer py-1"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#38BDF8] hover:text-[#7DD3FC] group/btn transition-colors cursor-pointer py-1"
                         >
                           <span>View Details</span>
                           <i className="bi bi-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform" />
@@ -348,10 +351,10 @@ export default function Projects({ onModalStateChange }) {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#F1F5F9] px-3 py-1.5 rounded-lg bg-[#0B1220]/60 border border-[#2A3B52] hover:border-[#67D4ED]/40 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#F8FAFC] px-3 py-1.5 rounded-lg bg-[#060B16]/75 border border-slate-800 hover:border-[#38BDF8]/45 hover:bg-[#0F172A] transition-all"
                           aria-label={`GitHub repository for ${project.title}`}
                         >
-                          <i className="bi bi-github project-github-icon text-sm text-[#67D4ED]" aria-hidden="true" />
+                          <i className="bi bi-github project-github-icon text-sm text-[#38BDF8]" aria-hidden="true" />
                           <span>GitHub</span>
                         </a>
                       </div>
@@ -398,7 +401,7 @@ export default function Projects({ onModalStateChange }) {
         )}
       </div>
 
-      {/* PROJECT DETAILS POPUP: Wide Landscape 2-Column Layout on Desktop */}
+        {/* PROJECT DETAILS POPUP: Wide Landscape 2-Column Layout on Desktop */}
       {activeModalProject && (
         <div
           role="dialog"
@@ -409,7 +412,7 @@ export default function Projects({ onModalStateChange }) {
         >
           <div
             ref={modalRef}
-            className="modal-surface rounded-2xl max-w-4xl lg:max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative text-left text-[#F1F5F9]"
+            className="modal-surface rounded-2xl max-w-4xl lg:max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative text-left text-[#F8FAFC]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Close Button */}
@@ -417,27 +420,27 @@ export default function Projects({ onModalStateChange }) {
               ref={modalCloseBtnRef}
               type="button"
               onClick={handleCloseModal}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-[#CBD5E1] hover:text-[#F1F5F9] hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#67D4ED]"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#38BDF8] cursor-pointer"
               aria-label="Close project details"
             >
               <i className="bi bi-x-lg text-lg" />
             </button>
 
             {/* Modal Header */}
-            <div className="pr-10 mb-6 pb-4 border-b border-[#2A3B52]">
+            <div className="pr-10 mb-6 pb-4 border-b border-slate-800">
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="text-[11px] uppercase font-bold tracking-wider text-[#67D4ED] bg-[#0B1220]/60 px-2.5 py-0.5 rounded-full border border-[#2A3B52]">
+                <span className="text-[11px] uppercase font-bold tracking-wider text-[#38BDF8] bg-[#38BDF8]/10 px-2.5 py-0.5 rounded-full border border-[#38BDF8]/25">
                   {activeModalProject.category}
                 </span>
                 <span className="text-xs font-mono font-semibold text-[#94A3B8]">
                   #{activeModalProject.number}
                 </span>
               </div>
-              <h3 id={modalTitleId} className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#F1F5F9] leading-tight">
+              <h3 id={modalTitleId} className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#F8FAFC] leading-tight">
                 {activeModalProject.title}
               </h3>
               <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1">
-                {activeModalProject.badge} • <span className="font-semibold text-[#F1F5F9]">{activeModalProject.role}</span>
+                {activeModalProject.badge} • <span className="font-semibold text-[#F8FAFC]">{activeModalProject.role}</span>
               </p>
             </div>
 
@@ -446,7 +449,7 @@ export default function Projects({ onModalStateChange }) {
               {/* Left Column (Overview, Architecture, Full Tech Inventory, Action Links) */}
               <div className="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-5">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#67D4ED] mb-1.5 font-mono">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-1.5 font-mono">
                     Project Overview
                   </h4>
                   <p className="text-sm text-[#CBD5E1] leading-relaxed">
@@ -457,10 +460,10 @@ export default function Projects({ onModalStateChange }) {
                 {/* Architecture Blueprint */}
                 {activeModalProject.architecture && (
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#67D4ED] mb-1.5 font-mono">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-1.5 font-mono">
                       Architecture
                     </h4>
-                    <p className="font-mono text-xs text-[#67D4ED] bg-[#0B1220] p-2.5 rounded-lg border border-[#2A3B52] leading-normal break-words">
+                    <p className="font-mono text-xs text-[#7DD3FC] bg-[#060B16] p-2.5 rounded-lg border border-slate-800 leading-normal break-words">
                       {activeModalProject.architecture}
                     </p>
                   </div>
@@ -468,14 +471,14 @@ export default function Projects({ onModalStateChange }) {
 
                 {/* Complete Key Technologies Inventory */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#67D4ED] mb-2 font-mono">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-2 font-mono">
                     Technologies
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {activeModalProject.technologies.map((t) => (
                       <span
                         key={t}
-                        className="text-xs px-2.5 py-1 rounded-md bg-[#0B1220]/80 text-[#F1F5F9] font-medium border border-[#2A3B52]"
+                        className="text-xs px-2.5 py-1 rounded-md bg-[#060B16]/85 text-[#F8FAFC] font-medium border border-slate-800"
                       >
                         {t}
                       </span>
@@ -484,21 +487,21 @@ export default function Projects({ onModalStateChange }) {
                 </div>
 
                 {/* Action Links */}
-                <div className="pt-4 border-t border-[#2A3B52] flex flex-wrap items-center gap-3">
+                <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center gap-3">
                   <a
                     href={activeModalProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-glass-action inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
-                    <i className="bi bi-github project-github-icon text-base text-[#67D4ED]" aria-hidden="true" />
+                    <i className="bi bi-github project-github-icon text-base text-[#38BDF8]" aria-hidden="true" />
                     <span>View on GitHub</span>
                   </a>
 
                   <button
                     type="button"
                     onClick={handleCloseModal}
-                    className="px-4 py-2 rounded-full border border-[#2A3B52] text-[#CBD5E1] hover:text-[#F1F5F9] text-xs sm:text-sm font-medium hover:bg-white/5 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-full border border-slate-700 text-[#CBD5E1] hover:text-[#F8FAFC] text-xs sm:text-sm font-medium hover:bg-white/5 transition-colors cursor-pointer"
                   >
                     Close
                   </button>
@@ -510,13 +513,13 @@ export default function Projects({ onModalStateChange }) {
                 {/* Verified Contributions */}
                 {activeModalProject.contributions && (
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#67D4ED] mb-2.5 font-mono">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] mb-2.5 font-mono">
                       My Contributions &amp; Implementation Details
                     </h4>
                     <ul className="space-y-2.5">
                       {activeModalProject.contributions.map((c, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm">
-                          <i className="bi bi-check2-circle text-[#67D4ED] shrink-0 mt-0.5 text-base" />
+                          <i className="bi bi-check2-circle text-[#38BDF8] shrink-0 mt-0.5 text-base" />
                           <span className="leading-relaxed text-[#CBD5E1]">{c}</span>
                         </li>
                       ))}
@@ -526,9 +529,9 @@ export default function Projects({ onModalStateChange }) {
 
                 {/* Concise & Natural Project Scope Note */}
                 {activeModalProject.note && (
-                  <div className="p-3.5 rounded-xl bg-[#0B1220] border border-[#2A3B52] text-xs text-[#CBD5E1]">
-                    <div className="font-bold flex items-center gap-1.5 mb-1 text-[#F1F5F9]">
-                      <i className="bi bi-info-circle text-[#67D4ED]" />
+                  <div className="p-3.5 rounded-xl bg-[#060B16] border border-slate-800 text-xs text-[#CBD5E1]">
+                    <div className="font-bold flex items-center gap-1.5 mb-1 text-[#F8FAFC]">
+                      <i className="bi bi-info-circle text-[#38BDF8]" />
                       <span>Context &amp; Scope</span>
                     </div>
                     <p className="leading-relaxed text-[#CBD5E1]">{activeModalProject.note}</p>

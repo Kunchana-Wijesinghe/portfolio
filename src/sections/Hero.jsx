@@ -72,8 +72,8 @@ export default function Hero() {
       <div id="top" className="absolute top-0" />
 
       {/* Ambient Breathing Glow Orbs */}
-      <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-[#67D4ED]/10 via-[#162338]/20 to-[#101B2D]/10 rounded-full blur-3xl pointer-events-none -z-10 animate-orb" />
-      <div className="absolute bottom-10 right-1/4 w-[450px] h-[450px] bg-gradient-to-bl from-[#162338]/20 via-[#67D4ED]/08 to-[#0B1220]/25 rounded-full blur-3xl pointer-events-none -z-10 animate-orb" />
+      <div className="absolute top-12 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-[#38BDF8]/12 via-[#818CF8]/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10 animate-orb" />
+      <div className="absolute bottom-10 right-1/4 w-[450px] h-[450px] bg-gradient-to-bl from-[#818CF8]/12 via-[#38BDF8]/08 to-transparent rounded-full blur-3xl pointer-events-none -z-10 animate-orb" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -82,7 +82,7 @@ export default function Hero() {
           <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6 max-w-full min-w-0">
 
             {/* Compact Status Indicator */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#162338]/60 border border-[#2A3B52] shadow-xs max-w-full">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-[0_4px_16px_rgba(2,6,23,0.4)] backdrop-blur-md max-w-full">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
@@ -93,33 +93,32 @@ export default function Hero() {
             </div>
 
             {/* Main Headline Block */}
-            <div className="space-y-2 max-w-full">
-              <p className="font-mono text-[#67D4ED] text-xs sm:text-sm uppercase tracking-widest font-semibold">
+            <div className="space-y-2.5 max-w-full">
+              <p className="font-mono text-[#38BDF8] text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold">
                 {personalInfo.role}
               </p>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F1F5F9] leading-[1.12] break-words">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-[#F8FAFC] leading-[1.08] break-words">
                 {personalInfo.name}
               </h1>
 
               {/* Dynamic Rotating Internship Interests with reserved layout space */}
-              <div className="min-h-[2.25rem] sm:min-h-[2.5rem] flex items-center flex-wrap gap-x-2 gap-y-1">
+              <div className="min-h-[2.25rem] sm:min-h-[2.5rem] flex items-center flex-wrap gap-x-2.5 gap-y-1 pt-0.5">
                 <span
-                  className="text-[#CBD5E1] font-mono text-xs sm:text-sm uppercase tracking-wider font-medium select-none"
-                  style={{ color: '#CBD5E1' }}
+                  className="text-[#94A3B8] font-mono text-xs sm:text-sm uppercase tracking-wider font-medium select-none"
+                  style={{ color: '#94A3B8' }}
                 >
                   TARGETING:
                 </span>
                 <span
-                  className="text-[#67D4ED] font-semibold text-base sm:text-xl tracking-tight inline-flex items-center min-w-0 sm:min-w-[280px]"
-                  style={{ color: '#67D4ED' }}
+                  className="bg-gradient-to-r from-[#38BDF8] via-[#7DD3FC] to-[#818CF8] bg-clip-text text-transparent font-semibold text-base sm:text-xl tracking-tight inline-flex items-center min-w-0 sm:min-w-[280px]"
                   aria-live="polite"
                   aria-atomic="true"
                 >
                   {activeInterestText}
                   {!prefersReducedMotion && (
                     <span
-                      className="inline-block ml-0.5 text-[#67D4ED] font-mono animate-pulse"
-                      style={{ color: '#67D4ED' }}
+                      className="inline-block ml-0.5 text-[#38BDF8] font-mono animate-pulse"
+                      style={{ color: '#38BDF8' }}
                       aria-hidden="true"
                     >
                       |
@@ -131,7 +130,7 @@ export default function Hero() {
 
             {/* Concise Introduction */}
             <p className="text-[#CBD5E1] text-base sm:text-lg leading-relaxed max-w-xl font-normal font-sans">
-              I’m a Computer Science undergraduate at <span className="text-[#F1F5F9] font-semibold">SLIIT</span>, building web applications and exploring software quality and cloud deployment through academic team projects.
+              I’m a Computer Science undergraduate at <span className="text-[#F8FAFC] font-semibold">SLIIT</span>, building web applications and exploring software quality and cloud deployment through academic team projects.
             </p>
 
             {/* Main Action Buttons & Quieter Contact Link */}
@@ -162,7 +161,7 @@ export default function Hero() {
               {/* Quieter Contact Link */}
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#67D4ED] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#67D4ED] rounded-lg group"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#38BDF8] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#38BDF8] rounded-lg group"
               >
                 <span>Contact</span>
                 <i className="bi bi-arrow-up-right text-xs group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -170,36 +169,36 @@ export default function Hero() {
             </div>
 
             {/* Compact Secondary Links Strip */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-3 border-t border-[#2A3B52] w-full text-xs text-[#CBD5E1]">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 pt-3.5 border-t border-slate-800/90 w-full text-xs text-[#CBD5E1]">
               <span className="font-mono text-[#94A3B8] text-[11px] uppercase tracking-wider">Connect:</span>
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#67D4ED] transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition-colors"
                 aria-label="GitHub Profile"
               >
                 <i className="bi bi-github text-sm" />
                 <span>GitHub</span>
               </a>
 
-              <span className="text-white/20 select-none">•</span>
+              <span className="text-slate-700 select-none">•</span>
 
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#67D4ED] transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-[#38BDF8] transition-colors"
                 aria-label="LinkedIn Profile"
               >
                 <i className="bi bi-linkedin text-sm" />
                 <span>LinkedIn</span>
               </a>
 
-              <span className="text-white/20 select-none">•</span>
+              <span className="text-slate-700 select-none">•</span>
 
               <span className="inline-flex items-center gap-1 text-[#94A3B8] font-mono text-[11px]">
-                <i className="bi bi-geo-alt text-xs text-[#67D4ED]" />
+                <i className="bi bi-geo-alt text-xs text-[#38BDF8]" />
                 <span>{personalInfo.location}</span>
               </span>
             </div>
@@ -211,11 +210,11 @@ export default function Hero() {
             <div className="relative w-full max-w-[280px] sm:max-w-xs md:max-w-sm">
 
               {/* Soft Ambient Glow */}
-              <div className="absolute -inset-1.5 bg-gradient-to-tr from-[#67D4ED]/10 via-[#162338]/20 to-[#101B2D]/10 rounded-3xl blur-xl opacity-75 pointer-events-none" />
+              <div className="absolute -inset-2 bg-gradient-to-tr from-[#38BDF8]/20 via-[#818CF8]/15 to-transparent rounded-[28px] blur-2xl opacity-75 pointer-events-none" />
 
               {/* Clean Framed Glass Card */}
-              <div className="relative rounded-3xl p-2.5 bg-[#162338]/60 border border-[#2A3B52] shadow-2xl backdrop-blur-sm">
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/4.8] bg-[#0B1220]">
+              <div className="relative rounded-3xl p-2.5 bg-gradient-to-b from-[#0F172A]/90 to-[#060B16]/90 border border-slate-700/60 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.9)] backdrop-blur-md">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/4.8] bg-[#060B16]">
                   <img
                     src={profilePhoto}
                     alt={personalInfo.name}
@@ -223,7 +222,7 @@ export default function Hero() {
                   />
 
                   {/* Subtle bottom vignette to softly ground the photo */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/60 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060B16]/70 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
 

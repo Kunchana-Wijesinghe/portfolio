@@ -21,25 +21,25 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contact" className="py-20 sm:py-24 relative bg-section-main border-t border-[#2A3B52] overflow-hidden">
+    <footer id="contact" className="py-20 sm:py-24 relative bg-section-main border-t border-slate-800/80 overflow-hidden">
       {/* Background Watermark */}
       <div className="section-watermark">CONTACT</div>
 
       {/* Subtle Constellation / Ambient Glow Background */}
-      <div className="absolute top-1/2 right-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-[#67D4ED]/10 via-[#101B2D]/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/2 right-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-[#38BDF8]/10 via-[#818CF8]/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute inset-0 pointer-events-none opacity-20 z-0" aria-hidden="true">
-        <svg className="w-full h-full text-[#67D4ED]/20" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full h-full text-[#38BDF8]/20" xmlns="http://www.w3.org/2000/svg">
           {/* Subtle network constellation lines */}
           <line x1="10%" y1="20%" x2="40%" y2="50%" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 6" />
           <line x1="40%" y1="50%" x2="80%" y2="30%" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 6" />
           <line x1="80%" y1="30%" x2="90%" y2="80%" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 6" />
           <line x1="30%" y1="85%" x2="70%" y2="75%" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 6" />
-          <circle cx="10%" cy="20%" r="3" fill="#67D4ED" opacity="0.5" />
-          <circle cx="40%" cy="50%" r="2.5" fill="#67D4ED" opacity="0.5" />
-          <circle cx="80%" cy="30%" r="3.5" fill="#67D4ED" opacity="0.6" />
-          <circle cx="90%" cy="80%" r="2" fill="#67D4ED" opacity="0.4" />
-          <circle cx="30%" cy="85%" r="3" fill="#67D4ED" opacity="0.5" />
-          <circle cx="70%" cy="75%" r="2.5" fill="#67D4ED" opacity="0.5" />
+          <circle cx="10%" cy="20%" r="3" fill="#38BDF8" opacity="0.5" />
+          <circle cx="40%" cy="50%" r="2.5" fill="#818CF8" opacity="0.5" />
+          <circle cx="80%" cy="30%" r="3.5" fill="#38BDF8" opacity="0.6" />
+          <circle cx="90%" cy="80%" r="2" fill="#818CF8" opacity="0.4" />
+          <circle cx="30%" cy="85%" r="3" fill="#38BDF8" opacity="0.5" />
+          <circle cx="70%" cy="75%" r="2.5" fill="#818CF8" opacity="0.5" />
         </svg>
       </div>
 
@@ -49,22 +49,22 @@ export default function Contact() {
           <div className="lg:col-span-6 min-w-0 flex flex-col justify-between pt-1">
             <div>
               {/* Tag / Number */}
-              <div className="inline-flex items-center gap-2 font-mono text-xs text-[#67D4ED] tracking-widest uppercase mb-4 px-3 py-1 rounded-full bg-[#162338]/60 border border-[#2A3B52]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#67D4ED]" />
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-4 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
                 <span>07 / CONTACT</span>
               </div>
 
               {/* Availability Indicator */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162338]/60 border border-[#2A3B52] mb-6 backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 mb-6 backdrop-blur-sm">
                 <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
                 <span className="text-xs text-[#CBD5E1] font-mono">Available for meaningful opportunities</span>
               </div>
 
               {/* Scaled Headline (strong visual hierarchy without excessive scale) */}
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F1F5F9] tracking-tight leading-[1.12] mb-5">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F8FAFC] tracking-tight leading-[1.12] mb-5">
                 Let&apos;s build<br />
                 something<br />
-                <span className="bg-gradient-to-r from-[#67D4ED] via-[#A5ECF9] to-[#67D4ED] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#38BDF8] via-[#7DD3FC] to-[#818CF8] bg-clip-text text-transparent">
                   meaningful.
                 </span>
               </h2>
@@ -89,23 +89,23 @@ export default function Contact() {
 
           {/* Right Column: Direct Channels List */}
           <div className="lg:col-span-6 min-w-0 lg:pl-4">
-            <div className="border-t lg:border-t-0 border-[#2A3B52] pt-8 lg:pt-1">
+            <div className="border-t lg:border-t-0 border-slate-800/90 pt-8 lg:pt-1">
               {/* Section Tag */}
-              <div className="text-xs font-mono text-[#67D4ED] uppercase tracking-widest font-semibold mb-5">
+              <div className="text-xs font-mono text-[#38BDF8] uppercase tracking-widest font-semibold mb-5">
                 DIRECT CHANNELS
               </div>
 
               {/* Channel 1: Primary Email (wraps safely on mobile without clipping) */}
-              <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
+              <div className="border-b border-slate-800/90 pb-4 mb-4 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     EMAIL
                   </span>
                   <div className="flex items-start gap-2.5 min-w-0">
-                    <i className="bi bi-envelope contact-channel-icon text-[#67D4ED] shrink-0 text-base mt-0.5" />
+                    <i className="bi bi-envelope contact-channel-icon text-[#38BDF8] shrink-0 text-base mt-0.5" />
                     <a
                       href={`mailto:${personalInfo.email}`}
-                      className="text-[#F1F5F9] text-sm sm:text-base font-medium hover:text-[#67D4ED] transition-colors break-all [overflow-wrap:anywhere] min-w-0"
+                      className="text-[#F8FAFC] text-sm sm:text-base font-medium hover:text-[#38BDF8] transition-colors break-all [overflow-wrap:anywhere] min-w-0"
                     >
                       {personalInfo.email}
                     </a>
@@ -115,7 +115,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="px-3 py-1.5 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#162338] text-xs font-mono text-[#CBD5E1] hover:text-[#F1F5F9] hover:border-[#67D4ED]/50 transition-all shrink-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#67D4ED]"
+                  className="px-3 py-1.5 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#1E293B] text-xs font-mono text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#38BDF8]/45 transition-all shrink-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#38BDF8]"
                   title="Copy email to clipboard"
                 >
                   {copied ? 'Copied! ✓' : 'Copy'}
@@ -123,14 +123,14 @@ export default function Contact() {
               </div>
 
               {/* Channel 2: Curriculum Vitae (Resume) with BASE_URL-aware link */}
-              <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
+              <div className="border-b border-slate-800/90 pb-4 mb-4 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     CURRICULUM VITAE
                   </span>
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <i className="bi bi-file-earmark-pdf contact-channel-icon text-[#67D4ED] shrink-0 text-base" />
-                    <span className="text-[#F1F5F9] text-sm sm:text-base font-medium truncate">
+                    <i className="bi bi-file-earmark-pdf contact-channel-icon text-[#38BDF8] shrink-0 text-base" />
+                    <span className="text-[#F8FAFC] text-sm sm:text-base font-medium truncate">
                       Kunchana_Wijesinghe_CV.pdf
                     </span>
                   </div>
@@ -142,7 +142,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleCvDownload}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#162338] text-xs font-mono text-[#CBD5E1] hover:text-[#F1F5F9] hover:border-[#67D4ED]/50 transition-all shrink-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#67D4ED]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#1E293B] text-xs font-mono text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#38BDF8]/45 transition-all shrink-0 cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#38BDF8]"
                   title="Download / Open Official CV"
                 >
                   <span>Download</span>
@@ -151,16 +151,16 @@ export default function Contact() {
               </div>
 
               {/* Channel 3: Phone */}
-              <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
+              <div className="border-b border-slate-800/90 pb-4 mb-4 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     PHONE
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <i className="bi bi-telephone contact-channel-icon text-[#67D4ED] shrink-0 text-base" />
+                    <i className="bi bi-telephone contact-channel-icon text-[#38BDF8] shrink-0 text-base" />
                     <a
                       href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-                      className="text-[#F1F5F9] text-sm sm:text-base font-medium hover:text-[#67D4ED] transition-colors"
+                      className="text-[#F8FAFC] text-sm sm:text-base font-medium hover:text-[#38BDF8] transition-colors"
                     >
                       {personalInfo.phoneDisplay}
                     </a>
@@ -169,7 +169,7 @@ export default function Contact() {
 
                 <a
                   href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all shrink-0 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#38BDF8]/10 hover:border-[#38BDF8] text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all shrink-0 cursor-pointer"
                   title="Call Phone"
                   aria-label="Call phone"
                 >
@@ -178,18 +178,18 @@ export default function Contact() {
               </div>
 
               {/* Channel 4: LinkedIn */}
-              <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
+              <div className="border-b border-slate-800/90 pb-4 mb-4 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     NETWORK
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <i className="bi bi-linkedin contact-channel-icon text-[#67D4ED] shrink-0 text-base" />
+                    <i className="bi bi-linkedin contact-channel-icon text-[#38BDF8] shrink-0 text-base" />
                     <a
                       href={personalInfo.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#F1F5F9] text-sm sm:text-base font-medium hover:text-[#67D4ED] transition-colors"
+                      className="text-[#F8FAFC] text-sm sm:text-base font-medium hover:text-[#38BDF8] transition-colors"
                     >
                       LinkedIn
                     </a>
@@ -200,7 +200,7 @@ export default function Contact() {
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all shrink-0 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#38BDF8]/10 hover:border-[#38BDF8] text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all shrink-0 cursor-pointer"
                   title="Open LinkedIn Profile"
                   aria-label="Open LinkedIn"
                 >
@@ -209,18 +209,18 @@ export default function Contact() {
               </div>
 
               {/* Channel 5: GitHub */}
-              <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
+              <div className="border-b border-slate-800/90 pb-4 mb-4 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     CODE
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <i className="bi bi-github contact-channel-icon text-[#67D4ED] shrink-0 text-base" />
+                    <i className="bi bi-github contact-channel-icon text-[#38BDF8] shrink-0 text-base" />
                     <a
                       href={personalInfo.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#F1F5F9] text-sm sm:text-base font-medium hover:text-[#67D4ED] transition-colors"
+                      className="text-[#F8FAFC] text-sm sm:text-base font-medium hover:text-[#38BDF8] transition-colors"
                     >
                       GitHub
                     </a>
@@ -231,7 +231,7 @@ export default function Contact() {
                   href={personalInfo.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all shrink-0 cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#38BDF8]/10 hover:border-[#38BDF8] text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all shrink-0 cursor-pointer"
                   title="Open GitHub Profile"
                   aria-label="Open GitHub"
                 >
@@ -240,14 +240,14 @@ export default function Contact() {
               </div>
 
               {/* Channel 6: Location */}
-              <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
+              <div className="border-b border-slate-800/90 pb-4 mb-4 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     LOCATION
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <i className="bi bi-geo-alt contact-channel-icon text-[#67D4ED] shrink-0 text-base" />
-                    <span className="text-[#F1F5F9] text-sm sm:text-base font-medium">
+                    <i className="bi bi-geo-alt contact-channel-icon text-[#38BDF8] shrink-0 text-base" />
+                    <span className="text-[#F8FAFC] text-sm sm:text-base font-medium">
                       {personalInfo.location}
                     </span>
                   </div>
@@ -264,7 +264,7 @@ export default function Contact() {
                   href={personalInfo.whatsapp}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#162338] hover:border-[#67D4ED]/50 text-[#CBD5E1] hover:text-[#F1F5F9] text-xs font-mono transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#1E293B] hover:border-[#38BDF8]/45 text-[#CBD5E1] hover:text-[#F8FAFC] text-xs font-mono transition-all"
                 >
                   <i className="bi bi-whatsapp text-[#25D366]" />
                   <span>WhatsApp</span>
@@ -274,7 +274,7 @@ export default function Contact() {
                   href={personalInfo.facebook}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#162338] hover:border-[#1877f2]/50 text-[#CBD5E1] hover:text-[#F1F5F9] text-xs font-mono transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#1E293B] hover:border-[#1877f2]/50 text-[#CBD5E1] hover:text-[#F8FAFC] text-xs font-mono transition-all"
                 >
                   <i className="bi bi-facebook text-[#1877f2]" />
                   <span>Facebook</span>
@@ -284,7 +284,7 @@ export default function Contact() {
                   href={personalInfo.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#162338] hover:border-[#e4405f]/50 text-[#CBD5E1] hover:text-[#F1F5F9] text-xs font-mono transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-700/80 bg-[#0F172A]/80 hover:bg-[#1E293B] hover:border-[#e4405f]/50 text-[#CBD5E1] hover:text-[#F8FAFC] text-xs font-mono transition-all"
                 >
                   <i className="bi bi-instagram text-[#e4405f]" />
                   <span>Instagram</span>
@@ -296,14 +296,14 @@ export default function Contact() {
         </div>
 
         {/* Elegant 4-Column Glass Footer Panel (Rounded Top Corners) */}
-        <div className="mt-14 sm:mt-20 rounded-t-3xl sm:rounded-t-[36px] rounded-b-xl sm:rounded-b-2xl border border-[#2A3B52] bg-[#162338]/85 backdrop-blur-md p-7 sm:p-9 lg:p-10 shadow-2xl relative overflow-hidden">
+        <div className="mt-14 sm:mt-20 rounded-t-3xl sm:rounded-t-[36px] rounded-b-xl sm:rounded-b-2xl border border-slate-800 bg-gradient-to-b from-[#0F172A]/90 to-[#060B16]/95 backdrop-blur-md p-7 sm:p-9 lg:p-10 shadow-2xl relative overflow-hidden">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* 1. Identity — widest column */}
             <div className="sm:col-span-2 lg:col-span-5 space-y-2">
-              <h3 className="text-xl sm:text-2xl font-bold text-[#F1F5F9] tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#F8FAFC] tracking-tight">
                 {personalInfo.name}
               </h3>
-              <p className="text-xs sm:text-sm font-mono text-[#67D4ED] font-medium">
+              <p className="text-xs sm:text-sm font-mono text-[#38BDF8] font-medium">
                 {personalInfo.subtitle || 'Computer Science Undergraduate'}
               </p>
               <p className="text-xs sm:text-sm text-[#CBD5E1] pt-1.5 leading-relaxed max-w-sm">
@@ -313,37 +313,37 @@ export default function Contact() {
 
             {/* 2. Explore */}
             <div className="lg:col-span-2">
-              <span className="text-xs font-mono text-[#67D4ED] uppercase tracking-wider block mb-3.5 font-semibold">
+              <span className="text-xs font-mono text-[#38BDF8] uppercase tracking-wider block mb-3.5 font-semibold">
                 Explore
               </span>
               <ul className="space-y-2 text-xs sm:text-sm text-[#CBD5E1]">
                 <li>
-                  <a href="#about" className="hover:text-[#67D4ED] transition-colors">
+                  <a href="#about" className="hover:text-[#38BDF8] transition-colors">
                     About
                   </a>
                 </li>
                 <li>
-                  <a href="#skills" className="hover:text-[#67D4ED] transition-colors">
+                  <a href="#skills" className="hover:text-[#38BDF8] transition-colors">
                     Skills
                   </a>
                 </li>
                 <li>
-                  <a href="#resume" className="hover:text-[#67D4ED] transition-colors">
+                  <a href="#resume" className="hover:text-[#38BDF8] transition-colors">
                     Resume
                   </a>
                 </li>
                 <li>
-                  <a href="#portfolio" className="hover:text-[#67D4ED] transition-colors">
+                  <a href="#portfolio" className="hover:text-[#38BDF8] transition-colors">
                     Projects
                   </a>
                 </li>
                 <li>
-                  <a href="#certifications" className="hover:text-[#67D4ED] transition-colors">
+                  <a href="#certifications" className="hover:text-[#38BDF8] transition-colors">
                     Certifications
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="hover:text-[#67D4ED] transition-colors">
+                  <a href="#contact" className="hover:text-[#38BDF8] transition-colors">
                     Contact
                   </a>
                 </li>
@@ -352,7 +352,7 @@ export default function Contact() {
 
             {/* 3. Connect */}
             <div className="lg:col-span-3">
-              <span className="text-xs font-mono text-[#67D4ED] uppercase tracking-wider block mb-3.5 font-semibold">
+              <span className="text-xs font-mono text-[#38BDF8] uppercase tracking-wider block mb-3.5 font-semibold">
                 Connect
               </span>
               <ul className="space-y-2.5 text-xs sm:text-sm text-[#CBD5E1]">
@@ -361,11 +361,11 @@ export default function Contact() {
                     href={personalInfo.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-[#67D4ED] transition-colors group"
+                    className="inline-flex items-center gap-2 hover:text-[#38BDF8] transition-colors group"
                   >
-                    <i className="bi bi-linkedin contact-channel-icon text-[#67D4ED] text-sm shrink-0" />
+                    <i className="bi bi-linkedin contact-channel-icon text-[#38BDF8] text-sm shrink-0" />
                     <span>LinkedIn</span>
-                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#67D4ED] transition-colors">↗</span>
+                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">↗</span>
                   </a>
                 </li>
                 <li>
@@ -373,21 +373,21 @@ export default function Contact() {
                     href={personalInfo.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-[#67D4ED] transition-colors group"
+                    className="inline-flex items-center gap-2 hover:text-[#38BDF8] transition-colors group"
                   >
-                    <i className="bi bi-github contact-channel-icon text-[#67D4ED] text-sm shrink-0" />
+                    <i className="bi bi-github contact-channel-icon text-[#38BDF8] text-sm shrink-0" />
                     <span>GitHub</span>
-                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#67D4ED] transition-colors">↗</span>
+                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">↗</span>
                   </a>
                 </li>
                 <li>
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="inline-flex items-center gap-2 hover:text-[#67D4ED] transition-colors group"
+                    className="inline-flex items-center gap-2 hover:text-[#38BDF8] transition-colors group"
                   >
-                    <i className="bi bi-envelope contact-channel-icon text-[#67D4ED] text-sm shrink-0" />
+                    <i className="bi bi-envelope contact-channel-icon text-[#38BDF8] text-sm shrink-0" />
                     <span>Email</span>
-                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#67D4ED] transition-colors">↗</span>
+                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">↗</span>
                   </a>
                 </li>
               </ul>
@@ -398,7 +398,7 @@ export default function Contact() {
               <a
                 href="#top"
                 onClick={handleScrollToTop}
-                className="w-11 h-11 rounded-full border border-[#2A3B52] bg-[#0B1220]/60 hover:bg-[#162338] hover:border-[#67D4ED]/60 text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all group shadow-sm focus:outline-none focus:ring-2 focus:ring-[#67D4ED] focus:ring-offset-2 focus:ring-offset-[#162338]"
+                className="w-11 h-11 rounded-full border border-slate-700/80 bg-[#060B16]/75 hover:bg-[#0F172A] hover:border-[#38BDF8]/60 text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all group shadow-sm focus:outline-none focus:ring-2 focus:ring-[#38BDF8] focus:ring-offset-2 focus:ring-offset-[#0F172A]"
                 aria-label="Back to top"
                 title="Back to top"
               >
@@ -411,7 +411,7 @@ export default function Contact() {
           </div>
 
           {/* Bottom Row */}
-          <div className="mt-8 pt-5 border-t border-[#2A3B52] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#94A3B8]">
+          <div className="mt-8 pt-5 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#94A3B8]">
             <p className="text-center sm:text-left">
               © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
             </p>

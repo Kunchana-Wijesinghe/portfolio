@@ -49,8 +49,8 @@ export default function Navbar() {
       <div
         className={`pointer-events-auto w-full max-w-5xl min-w-0 transition-all duration-300 rounded-2xl lg:rounded-full floating-glass-nav px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 sm:gap-3 ${
           scrolled
-            ? 'bg-[rgba(11,18,32,0.92)] shadow-xl border-[#2A3B52]'
-            : 'bg-[rgba(16,27,45,0.80)] border-[#2A3B52]'
+            ? 'bg-[rgba(6,11,22,0.92)] shadow-[0_16px_40px_-10px_rgba(2,6,23,0.85)] border-slate-700/60'
+            : 'bg-[rgba(10,17,32,0.78)] border-slate-800/80'
         }`}
       >
         {/* Brand / Logo (Compact - student/year subtitle removed) */}
@@ -59,21 +59,21 @@ export default function Navbar() {
           className="flex items-center gap-2.5 group focus:outline-none rounded-full min-w-0 flex-1 lg:flex-initial lg:shrink-0"
           aria-label="Kunchana Wijesinghe Home"
         >
-          <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#67D4ED] via-[#162338] to-[#101B2D] p-[1.5px] shadow-xs group-hover:scale-105 transition-transform shrink-0">
-            <div className="w-full h-full bg-[#0B1220] rounded-full flex items-center justify-center">
-              <span className="font-extrabold text-[11px] tracking-wider text-[#67D4ED]">
+          <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#38BDF8] via-[#818CF8] to-[#0F172A] p-[1.5px] shadow-[0_0_12px_rgba(56,189,248,0.22)] group-hover:scale-105 transition-transform shrink-0">
+            <div className="w-full h-full bg-[#060B16] rounded-full flex items-center justify-center">
+              <span className="font-extrabold text-[11px] tracking-wider bg-gradient-to-r from-[#38BDF8] to-[#818CF8] bg-clip-text text-transparent">
                 {personalInfo.initials}
               </span>
             </div>
           </div>
-          <span className="font-bold text-[#F1F5F9] text-sm tracking-tight group-hover:text-[#67D4ED] transition-colors leading-tight truncate">
+          <span className="font-bold text-[#F8FAFC] text-sm tracking-tight group-hover:text-[#38BDF8] transition-colors leading-tight truncate">
             {personalInfo.name}
           </span>
         </a>
 
         {/* Desktop Navigation Links */}
         <nav
-          className="hidden lg:flex items-center gap-1 bg-[#162338]/60 px-2 py-1 rounded-full border border-[#2A3B52]"
+          className="hidden lg:flex items-center gap-1 bg-[#0F172A]/75 px-2 py-1 rounded-full border border-slate-800/90 shadow-inner"
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -82,10 +82,10 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className={`px-3 py-1 text-xs transition-all duration-150 rounded-full ${
+                className={`px-3 py-1 text-xs transition-all duration-200 rounded-full ${
                   isActive
-                    ? 'text-[#67D4ED] bg-[#67D4ED]/15 font-semibold shadow-xs'
-                    : 'text-[#CBD5E1] hover:text-[#F1F5F9] hover:bg-white/5 font-medium'
+                    ? 'text-[#38BDF8] bg-gradient-to-r from-[#38BDF8]/15 to-[#818CF8]/15 border border-[#38BDF8]/25 font-semibold shadow-xs'
+                    : 'text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/[0.05] font-medium border border-transparent'
                 }`}
               >
                 {link.name}
@@ -115,7 +115,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             type="button"
-            className="p-1.5 rounded-lg bg-[#162338]/80 border border-[#2A3B52] text-[#CBD5E1] hover:text-[#F1F5F9] focus:outline-none focus:ring-1 focus:ring-[#67D4ED] cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#0F172A]/85 border border-slate-700/80 text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#38BDF8]/40 focus:outline-none focus:ring-1 focus:ring-[#38BDF8] cursor-pointer transition-colors"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-menu"
             aria-label="Toggle Navigation Menu"
@@ -129,7 +129,7 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="pointer-events-auto absolute top-16 left-3 right-3 sm:left-6 sm:right-6 max-h-[calc(100vh-5.5rem)] overflow-y-auto bg-[rgba(16,27,45,0.96)] border border-[#2A3B52] backdrop-blur-2xl rounded-2xl p-3 space-y-1 shadow-2xl lg:hidden"
+          className="pointer-events-auto absolute top-16 left-3 right-3 sm:left-6 sm:right-6 max-h-[calc(100vh-5.5rem)] overflow-y-auto bg-[rgba(10,17,32,0.96)] border border-slate-700/70 backdrop-blur-2xl rounded-2xl p-3 space-y-1 shadow-2xl lg:hidden"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href
@@ -140,15 +140,15 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3.5 py-2.5 rounded-xl text-sm transition-colors ${
                   isActive
-                    ? 'text-[#67D4ED] bg-[#67D4ED]/15 font-semibold'
-                    : 'text-[#CBD5E1] hover:bg-white/5 hover:text-[#F1F5F9] font-medium'
+                    ? 'text-[#38BDF8] bg-gradient-to-r from-[#38BDF8]/15 to-[#818CF8]/10 font-semibold'
+                    : 'text-[#CBD5E1] hover:bg-white/5 hover:text-[#F8FAFC] font-medium'
                 }`}
               >
                 {link.name}
               </a>
             )
           })}
-          <div className="pt-2 border-t border-[#2A3B52]">
+          <div className="pt-2 border-t border-slate-800">
             <a
               href={CV_URL}
               download={CV_FILENAME}

@@ -4,16 +4,17 @@
   --font-sans: 'Onest', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --color-base: #0B1220;
-  --color-accent: #67D4ED;
-  --color-accent-hover: #A5ECF9;
+  --color-base: #060B16;
+  --color-accent: #38BDF8;
+  --color-accent-hover: #7DD3FC;
+  --color-accent-violet: #818CF8;
 
   /* Semantic Contrast Tokens */
-  --color-text-primary: #F1F5F9;
+  --color-text-primary: #F8FAFC;
   --color-text-body: #CBD5E1;
   --color-text-secondary: #94A3B8;
-  --color-text-accent: #67D4ED;
-  --color-text-on-accent: #0B1220;
+  --color-text-accent: #38BDF8;
+  --color-text-on-accent: #060B16;
 }
 
 :root {
@@ -21,23 +22,24 @@
   --mono-font: "JetBrains Mono", monospace;
 
   /* Shared Theme Tokens */
-  --bg-main: #0B1220;
-  --bg-alt: #101B2D;
-  --surface-card: #162338;
-  --border-color: #2A3B52;
+  --bg-main: #060B16;
+  --bg-alt: #0A1120;
+  --surface-card: #0F172A;
+  --border-color: rgba(148, 163, 184, 0.16);
 
-  --text-primary: #F1F5F9;
+  --text-primary: #F8FAFC;
   --text-body: #CBD5E1;
   --text-secondary: #94A3B8;
-  --accent-cyan: #67D4ED;
+  --accent-cyan: #38BDF8;
+  --accent-violet: #818CF8;
   --accent-green: #10B981; /* Status indicator only */
 }
 
 /* Global resets & typography */
 html {
   scroll-behavior: smooth;
-  background-color: #0B1220;
-  color: #F1F5F9;
+  background-color: #060B16;
+  color: #F8FAFC;
   font-family: var(--default-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -47,7 +49,7 @@ html {
 
 body {
   color: #CBD5E1;
-  background-color: #0B1220;
+  background-color: #060B16;
   font-family: var(--default-font);
   margin: 0;
   padding: 0;
@@ -65,25 +67,27 @@ span, li, a, button, input, textarea {
 }
 
 ::selection {
-  background-color: #67D4ED;
-  color: #0B1220;
+  background-color: #38BDF8;
+  color: #060B16;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: #F1F5F9;
+  color: #F8FAFC;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-/* Shared section backgrounds with subtle navy/blue gradients */
+/* Shared section backgrounds with deep navy/charcoal & subtle cyan/violet ambient lighting */
 .bg-section-main {
-  background: radial-gradient(circle at 90% 8%, rgba(103, 212, 237, 0.08), transparent 28%),
-              linear-gradient(145deg, #0B1220 0%, #0E1726 50%, #101B2D 100%);
+  background: radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.08), transparent 32%),
+              radial-gradient(circle at 12% 85%, rgba(129, 140, 248, 0.05), transparent 35%),
+              linear-gradient(160deg, #060B16 0%, #09101E 55%, #0A1120 100%);
 }
 
 .bg-section-alt {
-  background: radial-gradient(circle at 90% 8%, rgba(103, 212, 237, 0.06), transparent 28%),
-              linear-gradient(145deg, #101B2D 0%, #121E32 50%, #0B1220 100%);
+  background: radial-gradient(circle at 15% 15%, rgba(129, 140, 248, 0.06), transparent 32%),
+              radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.06), transparent 32%),
+              linear-gradient(160deg, #0A1120 0%, #0D1527 50%, #060B16 100%);
 }
 
 /* Section Watermark Headings: subtle decorative background text */
@@ -95,7 +99,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: clamp(3.5rem, 12vw, 10rem);
   font-weight: 900;
   letter-spacing: -0.05em;
-  color: rgba(103, 212, 237, 0.025);
+  color: rgba(56, 189, 248, 0.035);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -104,23 +108,23 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Technical Capabilities Section-Scoped Icons */
 #capabilities .capability-icon {
-  color: #67D4ED;
-  -webkit-text-fill-color: #67D4ED;
+  color: #38BDF8;
+  -webkit-text-fill-color: #38BDF8;
   opacity: 1;
 }
 
 /* Technical Skills Section-Scoped Icons */
 #skills .skill-category-icon,
 #skills .skill-chip-icon {
-  color: #67D4ED;
-  -webkit-text-fill-color: #67D4ED;
+  color: #38BDF8;
+  -webkit-text-fill-color: #38BDF8;
   opacity: 1;
 }
 
 /* Resume Section-Scoped Icons & Details Marker */
 #resume .resume-header-icon {
-  color: #67D4ED;
-  -webkit-text-fill-color: #67D4ED;
+  color: #38BDF8;
+  -webkit-text-fill-color: #38BDF8;
   opacity: 1;
 }
 
@@ -134,93 +138,93 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Projects Section-Scoped GitHub Icons */
 #portfolio .project-github-icon {
-  color: #67D4ED;
-  -webkit-text-fill-color: #67D4ED;
+  color: #38BDF8;
+  -webkit-text-fill-color: #38BDF8;
   opacity: 1;
 }
 
 /* Contact Section-Scoped Channel Icons */
 #contact .contact-channel-icon {
-  color: #67D4ED;
-  -webkit-text-fill-color: #67D4ED;
+  color: #38BDF8;
+  -webkit-text-fill-color: #38BDF8;
   opacity: 1;
 }
 
 /* Floating Glass Nav */
 .floating-glass-nav {
-  background: rgba(11, 18, 32, 0.82);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid #2A3B52;
-  box-shadow: 0 8px 24px -4px rgba(5, 9, 16, 0.55), 0 2px 6px -1px rgba(5, 9, 16, 0.35);
+  background: rgba(10, 17, 32, 0.80);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @supports not (backdrop-filter: blur(1px)) {
   .floating-glass-nav {
-    background: #0B1220;
+    background: #0A1120;
   }
 }
 
-/* Glass cards with Midnight Navy card surface (#162338) and border (#2A3B52) */
+/* Glass cards with deep slate-navy surface (#0F172A) and refined inner highlight */
 .glass-card,
 .ocean-card,
 .ocean-glass {
-  background: rgba(22, 35, 56, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #2A3B52;
-  box-shadow: 0 8px 32px rgba(5, 9, 16, 0.35);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.62) 0%, rgba(10, 17, 32, 0.72) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
 }
 
 .glass-card:hover,
 .ocean-card:hover,
 .ocean-glass:hover {
-  border-color: rgba(103, 212, 237, 0.45);
-  box-shadow: 0 12px 36px rgba(5, 9, 16, 0.45), 0 0 20px rgba(103, 212, 237, 0.10);
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.85), 0 0 24px -6px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Opaque Solid Surface for Modals */
 .modal-surface {
-  background: #162338;
-  border: 1px solid #2A3B52;
-  box-shadow: 0 24px 60px rgba(5, 9, 16, 0.85);
+  background: linear-gradient(180deg, #0F172A 0%, #0B1222 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 28px 70px -12px rgba(2, 6, 23, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* Subtle Outlined Glass Action Button */
 .btn-primary-green,
 .btn-glass-action {
-  background-color: rgba(103, 212, 237, 0.05);
-  border: 1px solid rgba(103, 212, 237, 0.65);
-  color: #F1F5F9;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.08));
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #F8FAFC;
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-primary-green i,
 .btn-primary-green span,
 .btn-glass-action i,
 .btn-glass-action span {
-  color: #F1F5F9;
+  color: #F8FAFC;
 }
 
 .btn-primary-green:hover,
 .btn-glass-action:hover {
-  background-color: rgba(103, 212, 237, 0.12);
-  border-color: #67D4ED;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.14));
+  border-color: #7DD3FC;
   color: #FFFFFF;
-  box-shadow: 0 0 14px rgba(103, 212, 237, 0.22), 0 4px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25), 0 8px 24px rgba(2, 6, 23, 0.45);
 }
 
 .btn-primary-green:focus-visible,
 .btn-glass-action:focus-visible {
   outline: none;
-  background-color: rgba(103, 212, 237, 0.12);
-  border-color: #67D4ED;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.14));
+  border-color: #7DD3FC;
   color: #FFFFFF;
-  box-shadow: 0 0 0 2px #0B1220, 0 0 0 4px #67D4ED, 0 0 14px rgba(103, 212, 237, 0.25);
+  box-shadow: 0 0 0 2px #060B16, 0 0 0 4px #38BDF8, 0 0 16px rgba(56, 189, 248, 0.3);
 }
 
 /* Ambient Breathing Glow Orbs */
@@ -292,15 +296,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1220;
+  background: #060B16;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2A3B52;
+  background: #1E293B;
   border-radius: 9999px;
-  border: 2px solid #0B1220;
+  border: 2px solid #060B16;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #67D4ED;
+  background: #38BDF8;
 }

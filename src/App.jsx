@@ -47,7 +47,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#0B1220] text-[#F1F5F9] flex flex-col font-sans selection:bg-[#67D4ED] selection:text-[#0B1220]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#060B16] text-[#F8FAFC] flex flex-col font-sans selection:bg-[#38BDF8] selection:text-[#060B16]">
       {/* KW System Boot Intro Overlay */}
       {isIntroActive && (
         <IntroOverlay onComplete={handleIntroComplete} />
@@ -66,7 +66,7 @@ export default function App() {
         {/* Skip to main content accessibility link */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#67D4ED] focus:text-[#0B1220] focus:text-xs uppercase tracking-wider rounded-lg font-bold shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#38BDF8] focus:text-[#060B16] focus:text-xs uppercase tracking-wider rounded-lg font-bold shadow-lg"
         >
           Skip to main content
         </a>

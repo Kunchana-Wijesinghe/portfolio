@@ -171,18 +171,18 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-24 sm:py-32 relative bg-section-alt border-t border-[#2A3B52] overflow-hidden text-left">
+    <section id="skills" className="py-24 sm:py-32 relative bg-section-alt border-t border-slate-800/80 overflow-hidden text-left">
       {/* Background Watermark */}
       <div className="section-watermark">SKILLS</div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-14 sm:mb-16">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#67D4ED] tracking-widest uppercase mb-3 px-3 py-1 rounded-full bg-[#162338]/60 border border-[#2A3B52]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#67D4ED]" />
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>03 / Technical Inventory</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F1F5F9] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
             Technical Skills
           </h2>
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-4 leading-relaxed">
@@ -191,16 +191,18 @@ export default function Skills() {
         </div>
 
         {/* Vertically Stacked Continuous List */}
-        <div className="divide-y divide-[#2A3B52] border-y border-[#2A3B52]">
+        <div className="divide-y divide-slate-800/80 border-y border-slate-800/80">
           {skillCategories.map((category) => (
             <div
               key={category.id}
-              className="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start"
+              className="py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-xl grid grid-cols-1 md:grid-cols-12 gap-3.5 md:gap-8 items-start hover:bg-white/[0.02] transition-colors duration-200 group"
             >
               {/* Category Title & Icon on the Left */}
               <div className="md:col-span-4 flex items-center gap-3">
-                <i className={`bi ${category.icon} skill-category-icon text-base shrink-0`} />
-                <h3 className="text-base sm:text-lg font-bold text-[#F1F5F9] tracking-tight">
+                <div className="w-8 h-8 rounded-lg bg-[#0F172A] border border-slate-800 group-hover:border-[#38BDF8]/40 flex items-center justify-center shrink-0 transition-colors">
+                  <i className={`bi ${category.icon} skill-category-icon text-sm`} />
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors tracking-tight">
                   {category.name}
                 </h3>
               </div>
@@ -214,14 +216,14 @@ export default function Skills() {
                         key={subgroup.label}
                         className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3"
                       >
-                        <span className="text-xs font-mono font-semibold text-[#67D4ED] uppercase tracking-wider shrink-0 sm:w-16 sm:py-1">
+                        <span className="text-xs font-mono font-semibold text-[#38BDF8] uppercase tracking-wider shrink-0 sm:w-16 sm:py-1">
                           {subgroup.label}:
                         </span>
                         <div className="flex flex-wrap gap-2 flex-1 min-w-0">
                           {subgroup.skills.map((skill) => (
                             <span
                               key={skill.name}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#162338]/60 border border-[#2A3B52] text-[#CBD5E1] hover:border-[#67D4ED]/50 hover:text-[#F1F5F9] transition-colors leading-tight"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#0F172A]/85 border border-slate-800 text-[#CBD5E1] hover:border-[#38BDF8]/45 hover:bg-[#1E293B]/70 hover:text-[#F8FAFC] hover:-translate-y-0.5 transition-all duration-150 leading-tight shadow-xs"
                             >
                               <i className={`bi ${skill.icon} skill-chip-icon text-[11px] shrink-0`} />
                               <span>{skill.name}</span>
@@ -236,7 +238,7 @@ export default function Skills() {
                     {category.skills.map((skill) => (
                       <span
                         key={skill.name}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#162338]/60 border border-[#2A3B52] text-[#CBD5E1] hover:border-[#67D4ED]/50 hover:text-[#F1F5F9] transition-colors leading-tight"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#0F172A]/85 border border-slate-800 text-[#CBD5E1] hover:border-[#38BDF8]/45 hover:bg-[#1E293B]/70 hover:text-[#F8FAFC] hover:-translate-y-0.5 transition-all duration-150 leading-tight shadow-xs"
                       >
                         <i className={`bi ${skill.icon} skill-chip-icon text-[11px] shrink-0`} />
                         <span>{skill.name}</span>
