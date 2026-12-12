@@ -206,9 +206,6 @@ export default function Projects({ onModalStateChange }) {
                       <span className="text-[11px] uppercase tracking-wider font-bold text-[#38BDF8] bg-[#38BDF8]/10 px-2.5 py-0.5 rounded-full border border-[#38BDF8]/25">
                         {project.category}
                       </span>
-                      <span className="text-xs font-mono font-bold text-[#94A3B8]">
-                        #{project.number}
-                      </span>
                     </div>
 
                     {/* Project Title */}
