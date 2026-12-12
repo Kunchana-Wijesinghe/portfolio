@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef, useId, useCallback } from 'react'
 import { projectsData } from '../data/portfolioData'
 
-const FEATURED_ORDER = ['unistay', 'cinnamon-pipeline', 'cinnamon-bistro']
-const MORE_ORDER = ['salon-sanaru', 'distributed-payment', 'facility-breach']
+const FEATURED_ORDER = ['cinnamon-bistro', 'unistay', 'salon-sanaru']
+const MORE_ORDER = ['facility-breach', 'cinnamon-pipeline', 'distributed-payment']
 
 export default function Projects({ onModalStateChange }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -61,7 +61,7 @@ export default function Projects({ onModalStateChange }) {
       ? projectsData
       : projectsData.filter((p) => p.category === selectedCategory)
 
-  // 1. Featured projects in explicit order: unistay -> cinnamon-pipeline -> cinnamon-bistro
+  // 1. Featured projects in explicit order: cinnamon-bistro -> unistay -> salon-sanaru
   const featuredOrdered = FEATURED_ORDER
     .map((id) => filteredProjects.find((p) => p.id === id))
     .filter(Boolean)
@@ -70,7 +70,7 @@ export default function Projects({ onModalStateChange }) {
   )
   const allFeatured = [...featuredOrdered, ...additionalFeatured]
 
-  // 2. More projects in explicit order: salon-sanaru -> distributed-payment -> facility-breach
+  // 2. More projects in explicit order: facility-breach -> cinnamon-pipeline -> distributed-payment
   // Future projects default to this compact list unless explicitly featured
   const moreOrdered = MORE_ORDER
     .map((id) => filteredProjects.find((p) => p.id === id))

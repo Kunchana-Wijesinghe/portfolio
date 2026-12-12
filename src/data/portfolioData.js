@@ -307,7 +307,7 @@ export const projectsData = [
     filterCategory: 'filter-web',
     badge: 'Academic Team Project',
     role: 'Academic Team Contributor',
-    featured: false,
+    featured: true,
     status: 'Completed',
     cardDescription:
       'Academic team salon management project organizing appointment booking, service allocations, and customer records.',
@@ -408,7 +408,7 @@ export const projectsData = [
     filterCategory: 'filter-quality',
     badge: 'Academic Project • SE3112 Advanced Software Engineering',
     role: 'Group Leader | Code Quality & Metrics | CI Pipeline Lead',
-    featured: true,
+    featured: false,
     status: 'Completed',
     cardDescription:
       'Automated multi-stage CI pipeline combining baseline linting, code coverage gates, browser testing, and smoke tests via GitHub Actions.',
