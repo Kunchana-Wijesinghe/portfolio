@@ -79,15 +79,15 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           {/* Left Column: Introductions, Typography & Actions */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6 max-w-full">
+          <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6 max-w-full min-w-0">
 
             {/* Compact Status Indicator */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#162338]/60 border border-[#2A3B52] shadow-xs">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#162338]/60 border border-[#2A3B52] shadow-xs max-w-full">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
               </span>
-              <span className="text-xs font-mono text-[#CBD5E1] font-medium tracking-wide">
+              <span className="text-xs font-mono text-[#CBD5E1] font-medium tracking-wide leading-snug">
                 {personalInfo.status}
               </span>
             </div>
@@ -207,7 +207,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Simplified Portrait Showcase */}
-          <div className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+          <div className="lg:col-span-5 w-full min-w-0 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[280px] sm:max-w-xs md:max-w-sm">
 
               {/* Soft Ambient Glow */}

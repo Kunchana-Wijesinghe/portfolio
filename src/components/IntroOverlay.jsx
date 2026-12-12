@@ -176,7 +176,7 @@ export default function IntroOverlay({ onComplete }) {
             AREA 2: MIDDLE — Process Animation
             Placed entirely BELOW the identity block with crossing diagonal connectors
            ========================================================================= */}
-        <div className="relative mt-5 sm:mt-6 w-[290px] sm:w-[360px] h-[145px] sm:h-[160px] flex items-center justify-center">
+        <div className="relative mt-5 sm:mt-6 w-full max-w-[290px] sm:max-w-[360px] h-[145px] sm:h-[160px] flex items-center justify-center">
           {/* Crossing Diagonal Circuit SVG */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none z-0"

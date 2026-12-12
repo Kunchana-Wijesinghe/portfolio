@@ -174,7 +174,7 @@ export default function KWOrbit({ isHidden, onNavigate }) {
           role="dialog"
           aria-modal="false"
           aria-label="Explore with Kunchana Portfolio Navigator"
-          className="absolute bottom-16 right-0 w-72 sm:w-80 rounded-2xl bg-[#162338] border border-[#2A3B52] p-4 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-200 text-left"
+          className="absolute bottom-16 right-0 w-[min(18rem,calc(100vw-2rem))] sm:w-80 rounded-2xl bg-[#162338] border border-[#2A3B52] p-4 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-200 text-left"
         >
           {/* Panel Header */}
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#2A3B52]">

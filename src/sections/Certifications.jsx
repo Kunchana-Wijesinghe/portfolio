@@ -335,7 +335,7 @@ export default function Certifications({ onModalStateChange }) {
             {/* Two-Column Landscape Organization on Desktop */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left Column (Badge Showcase with authentic colors preserved, Verification Badge, Overview, Actions) */}
-              <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+              <div className="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-5">
                 {/* Badge Artwork Container - Original authentic colors preserved */}
                 <div className="p-6 rounded-2xl bg-[#0B1220]/70 border border-[#2A3B52] flex flex-col items-center text-center">
                   <img
@@ -408,7 +408,7 @@ export default function Certifications({ onModalStateChange }) {
               </div>
 
               {/* Right Column (Learning Topics, Earning Requirements, Skills) */}
-              <div className="lg:col-span-7 space-y-6">
+              <div className="lg:col-span-7 min-w-0 space-y-6">
                 {/* Learning Topics */}
                 {activeModalCert.learningTopics && (
                   <div>

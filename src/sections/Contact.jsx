@@ -46,7 +46,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Headline, Introductory Paragraph & Action */}
-          <div className="lg:col-span-6 flex flex-col justify-between pt-1">
+          <div className="lg:col-span-6 min-w-0 flex flex-col justify-between pt-1">
             <div>
               {/* Tag / Number */}
               <div className="inline-flex items-center gap-2 font-mono text-xs text-[#67D4ED] tracking-widest uppercase mb-4 px-3 py-1 rounded-full bg-[#162338]/60 border border-[#2A3B52]">
@@ -88,7 +88,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Direct Channels List */}
-          <div className="lg:col-span-6 lg:pl-4">
+          <div className="lg:col-span-6 min-w-0 lg:pl-4">
             <div className="border-t lg:border-t-0 border-[#2A3B52] pt-8 lg:pt-1">
               {/* Section Tag */}
               <div className="text-xs font-mono text-[#67D4ED] uppercase tracking-widest font-semibold mb-5">
@@ -124,11 +124,11 @@ export default function Contact() {
 
               {/* Channel 2: Curriculum Vitae (Resume) with BASE_URL-aware link */}
               <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     CURRICULUM VITAE
                   </span>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <i className="bi bi-file-earmark-pdf contact-channel-icon text-[#67D4ED] shrink-0 text-base" />
                     <span className="text-[#F1F5F9] text-sm sm:text-base font-medium truncate">
                       Kunchana_Wijesinghe_CV.pdf
@@ -152,7 +152,7 @@ export default function Contact() {
 
               {/* Channel 3: Phone */}
               <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     PHONE
                   </span>
@@ -169,7 +169,7 @@ export default function Contact() {
 
                 <a
                   href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all shrink-0 cursor-pointer"
                   title="Call Phone"
                   aria-label="Call phone"
                 >
@@ -179,7 +179,7 @@ export default function Contact() {
 
               {/* Channel 4: LinkedIn */}
               <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     NETWORK
                   </span>
@@ -200,7 +200,7 @@ export default function Contact() {
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all shrink-0 cursor-pointer"
                   title="Open LinkedIn Profile"
                   aria-label="Open LinkedIn"
                 >
@@ -210,7 +210,7 @@ export default function Contact() {
 
               {/* Channel 5: GitHub */}
               <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     CODE
                   </span>
@@ -231,7 +231,7 @@ export default function Contact() {
                   href={personalInfo.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all cursor-pointer"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#2A3B52] bg-[#162338]/60 hover:bg-[#67D4ED]/10 hover:border-[#67D4ED] text-[#CBD5E1] hover:text-[#67D4ED] flex items-center justify-center transition-all shrink-0 cursor-pointer"
                   title="Open GitHub Profile"
                   aria-label="Open GitHub"
                 >
@@ -241,7 +241,7 @@ export default function Contact() {
 
               {/* Channel 6: Location */}
               <div className="border-b border-[#2A3B52] pb-4 mb-4 flex items-center justify-between gap-3">
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider block mb-1">
                     LOCATION
                   </span>
@@ -253,7 +253,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <span className="text-xs font-mono text-[#94A3B8]">
+                <span className="text-xs font-mono text-[#94A3B8] shrink-0">
                   GMT +5:30
                 </span>
               </div>

@@ -45,9 +45,9 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className="fixed top-3 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none flex justify-center max-w-full">
+    <header className="fixed top-3 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none flex justify-center w-full max-w-full">
       <div
-        className={`pointer-events-auto w-full max-w-5xl transition-all duration-300 rounded-2xl sm:rounded-full floating-glass-nav px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-3 ${
+        className={`pointer-events-auto w-full max-w-5xl min-w-0 transition-all duration-300 rounded-2xl lg:rounded-full floating-glass-nav px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 sm:gap-3 ${
           scrolled
             ? 'bg-[rgba(11,18,32,0.92)] shadow-xl border-[#2A3B52]'
             : 'bg-[rgba(16,27,45,0.80)] border-[#2A3B52]'
@@ -56,7 +56,7 @@ export default function Navbar() {
         {/* Brand / Logo (Compact - student/year subtitle removed) */}
         <a
           href="#hero"
-          className="flex items-center gap-2.5 group focus:outline-none rounded-full shrink-0 min-w-0"
+          className="flex items-center gap-2.5 group focus:outline-none rounded-full min-w-0 flex-1 lg:flex-initial lg:shrink-0"
           aria-label="Kunchana Wijesinghe Home"
         >
           <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#67D4ED] via-[#162338] to-[#101B2D] p-[1.5px] shadow-xs group-hover:scale-105 transition-transform shrink-0">
@@ -73,7 +73,7 @@ export default function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav
-          className="hidden md:flex items-center gap-1 bg-[#162338]/60 px-2 py-1 rounded-full border border-[#2A3B52]"
+          className="hidden lg:flex items-center gap-1 bg-[#162338]/60 px-2 py-1 rounded-full border border-[#2A3B52]"
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -95,7 +95,7 @@ export default function Navbar() {
         </nav>
 
         {/* Right Action: Download CV Button */}
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden lg:flex items-center shrink-0">
           <a
             href={CV_URL}
             download={CV_FILENAME}
@@ -110,8 +110,8 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile menu toggle */}
-        <div className="flex md:hidden shrink-0">
+        {/* Mobile & Tablet menu toggle */}
+        <div className="flex lg:hidden shrink-0">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             type="button"
@@ -125,11 +125,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu dropdown */}
+      {/* Mobile & Tablet menu dropdown */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="pointer-events-auto absolute top-16 left-3 right-3 bg-[rgba(16,27,45,0.96)] border border-[#2A3B52] backdrop-blur-2xl rounded-2xl p-3 space-y-1 shadow-2xl md:hidden"
+          className="pointer-events-auto absolute top-16 left-3 right-3 sm:left-6 sm:right-6 max-h-[calc(100vh-5.5rem)] overflow-y-auto bg-[rgba(16,27,45,0.96)] border border-[#2A3B52] backdrop-blur-2xl rounded-2xl p-3 space-y-1 shadow-2xl lg:hidden"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href

@@ -47,7 +47,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9] flex flex-col font-sans selection:bg-[#67D4ED] selection:text-[#0B1220]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#0B1220] text-[#F1F5F9] flex flex-col font-sans selection:bg-[#67D4ED] selection:text-[#0B1220]">
       {/* KW System Boot Intro Overlay */}
       {isIntroActive && (
         <IntroOverlay onComplete={handleIntroComplete} />
@@ -61,7 +61,7 @@ export default function App() {
       <div
         id="portfolio-interactive-wrapper"
         inert={isIntroActive ? true : undefined}
-        className="flex-1 flex flex-col"
+        className="flex-1 flex flex-col w-full min-w-0"
       >
         {/* Skip to main content accessibility link */}
         <a
@@ -74,7 +74,7 @@ export default function App() {
         {/* Floating Glass Navigation Bar */}
         <Navbar />
 
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 w-full min-w-0">
           {/* Hero Section */}
           <Hero />
 

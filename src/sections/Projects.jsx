@@ -244,7 +244,7 @@ export default function Projects({ onModalStateChange }) {
                     </div>
 
                     {/* Action Links aligned horizontally */}
-                    <div className="flex items-center justify-between pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <button
                         type="button"
                         onClick={(e) => handleOpenModal(project, e)}
@@ -315,7 +315,7 @@ export default function Projects({ onModalStateChange }) {
                     </div>
 
                     {/* Right on Desktop / Stacked on Mobile: Tech Tags & Action Buttons */}
-                    <div className="flex flex-wrap items-center justify-between md:justify-end gap-3 sm:gap-4 shrink-0 pt-2 md:pt-0">
+                    <div className="flex flex-wrap items-center justify-between md:justify-end gap-3 sm:gap-4 w-full md:w-auto md:shrink-0 pt-2 md:pt-0">
                       {/* Up to 3 Technology Chips + N */}
                       <div className="flex flex-wrap gap-1.5 items-center">
                         {rowTechs.map((t) => (
@@ -444,7 +444,7 @@ export default function Projects({ onModalStateChange }) {
             {/* Two-Column Landscape Organization on Desktop */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left Column (Overview, Architecture, Full Tech Inventory, Action Links) */}
-              <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
+              <div className="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-5">
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[#67D4ED] mb-1.5 font-mono">
                     Project Overview
@@ -460,7 +460,7 @@ export default function Projects({ onModalStateChange }) {
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#67D4ED] mb-1.5 font-mono">
                       Architecture
                     </h4>
-                    <p className="font-mono text-xs text-[#67D4ED] bg-[#0B1220] p-2.5 rounded-lg border border-[#2A3B52] leading-normal">
+                    <p className="font-mono text-xs text-[#67D4ED] bg-[#0B1220] p-2.5 rounded-lg border border-[#2A3B52] leading-normal break-words">
                       {activeModalProject.architecture}
                     </p>
                   </div>
@@ -484,7 +484,7 @@ export default function Projects({ onModalStateChange }) {
                 </div>
 
                 {/* Action Links */}
-                <div className="pt-4 border-t border-[#2A3B52] flex items-center gap-3">
+                <div className="pt-4 border-t border-[#2A3B52] flex flex-wrap items-center gap-3">
                   <a
                     href={activeModalProject.github}
                     target="_blank"
@@ -506,7 +506,7 @@ export default function Projects({ onModalStateChange }) {
               </div>
 
               {/* Right Column (My Contributions & Scope Note) */}
-              <div className="lg:col-span-7 space-y-5">
+              <div className="lg:col-span-7 min-w-0 space-y-5">
                 {/* Verified Contributions */}
                 {activeModalProject.contributions && (
                   <div>
