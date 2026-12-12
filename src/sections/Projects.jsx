@@ -2,12 +2,13 @@ import { useState, useEffect, useRef, useId, useCallback } from 'react'
 import { projectsData } from '../data/portfolioData'
 
 const FEATURED_ORDER = ['cinnamon-bistro', 'unistay', 'salon-sanaru']
-const MORE_ORDER = ['facility-breach', 'cinnamon-pipeline', 'distributed-payment']
+const MORE_ORDER = ['facility-breach', 'distributed-payment']
 
 export default function Projects({ onModalStateChange }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [showAllMore, setShowAllMore] = useState(false)
   const [activeModalProject, setActiveModalProject] = useState(null)
+  const [parentModalProject, setParentModalProject] = useState(null)
   const modalCloseBtnRef = useRef(null)
   const modalRef = useRef(null)
   const lastActiveElementRef = useRef(null)
@@ -55,11 +56,16 @@ export default function Projects({ onModalStateChange }) {
     'facility-breach': ['Unity 6 Engine', 'C#', 'NavMesh Integration', 'Physics Interactions'],
   }
 
-  // Filter projects by category
+  // Filter projects by category (supports multiple categories & nested sub-projects)
   const filteredProjects =
     selectedCategory === 'All'
       ? projectsData
-      : projectsData.filter((p) => p.category === selectedCategory)
+      : projectsData.filter(
+          (p) =>
+            p.category === selectedCategory ||
+            p.categories?.includes(selectedCategory) ||
+            p.subProjects?.some((sub) => sub.category === selectedCategory)
+        )
 
   // 1. Featured projects in explicit order: cinnamon-bistro -> unistay -> salon-sanaru
   const featuredOrdered = FEATURED_ORDER
@@ -70,7 +76,7 @@ export default function Projects({ onModalStateChange }) {
   )
   const allFeatured = [...featuredOrdered, ...additionalFeatured]
 
-  // 2. More projects in explicit order: facility-breach -> cinnamon-pipeline -> distributed-payment
+  // 2. More projects in explicit order: facility-breach -> distributed-payment
   // Future projects default to this compact list unless explicitly featured
   const moreOrdered = MORE_ORDER
     .map((id) => filteredProjects.find((p) => p.id === id))
@@ -85,12 +91,31 @@ export default function Projects({ onModalStateChange }) {
 
   const handleOpenModal = (project, e) => {
     lastActiveElementRef.current = e?.currentTarget || document.activeElement
+    setParentModalProject(null)
     setActiveModalProject(project)
     onModalStateChange?.(true)
   }
 
+  const handleOpenSubProject = (sub) => {
+    setParentModalProject(activeModalProject)
+    setActiveModalProject(sub)
+    if (modalRef.current) {
+      modalRef.current.scrollTop = 0
+    }
+  }
+
+  const handleBackToParentProject = () => {
+    if (!parentModalProject) return
+    setActiveModalProject(parentModalProject)
+    setParentModalProject(null)
+    if (modalRef.current) {
+      modalRef.current.scrollTop = 0
+    }
+  }
+
   const handleCloseModal = useCallback(() => {
     setActiveModalProject(null)
+    setParentModalProject(null)
     onModalStateChange?.(false)
     setTimeout(() => {
       if (lastActiveElementRef.current && typeof lastActiveElementRef.current.focus === 'function') {
@@ -425,12 +450,24 @@ export default function Projects({ onModalStateChange }) {
 
             {/* Modal Header */}
             <div className="pr-10 mb-6 pb-4 border-b border-slate-800">
+              {parentModalProject && (
+                <button
+                  type="button"
+                  onClick={handleBackToParentProject}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#38BDF8] hover:text-[#7DD3FC] mb-3 transition-colors cursor-pointer"
+                >
+                  <i className="bi bi-arrow-left" />
+                  <span>Back to {parentModalProject.title}</span>
+                </button>
+              )}
               <div className="flex items-center gap-2 mb-1.5">
+                {parentModalProject && (
+                  <span className="text-[11px] uppercase font-bold tracking-wider text-[#A5B4FC] bg-[#818CF8]/10 px-2.5 py-0.5 rounded-full border border-[#818CF8]/25">
+                    Sub-Project
+                  </span>
+                )}
                 <span className="text-[11px] uppercase font-bold tracking-wider text-[#38BDF8] bg-[#38BDF8]/10 px-2.5 py-0.5 rounded-full border border-[#38BDF8]/25">
                   {activeModalProject.category}
-                </span>
-                <span className="text-xs font-mono font-semibold text-[#94A3B8]">
-                  #{activeModalProject.number}
                 </span>
               </div>
               <h3 id={modalTitleId} className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#F8FAFC] leading-tight">
@@ -536,6 +573,78 @@ export default function Projects({ onModalStateChange }) {
                 )}
               </div>
             </div>
+
+            {/* Nested Sub-Projects Compact Card (Click "View Project" to open its full details) */}
+            {activeModalProject.subProjects && activeModalProject.subProjects.length > 0 && (
+              <div className="mt-8 pt-6 border-t border-slate-800">
+                <div className="flex items-center gap-2 mb-3.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
+                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">
+                    Sub-Project
+                  </h4>
+                </div>
+
+                <div className="space-y-3">
+                  {activeModalProject.subProjects.map((sub) => {
+                    const subTechs = (cardTechnologies[sub.id] || sub.technologies).slice(0, 4)
+                    const subRemaining = sub.technologies.length - subTechs.length
+
+                    return (
+                      <div
+                        key={sub.id}
+                        className="rounded-xl bg-[#060B16]/70 border border-slate-800 hover:border-[#38BDF8]/40 p-4 sm:p-5 transition-all flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 group"
+                      >
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[10px] uppercase font-bold tracking-wider text-[#38BDF8] bg-[#38BDF8]/10 px-2 py-0.5 rounded-full border border-[#38BDF8]/25">
+                              {sub.category}
+                            </span>
+                            <span className="text-xs font-semibold text-[#7DD3FC]">
+                              {cardRoleLabels[sub.id] || sub.role}
+                            </span>
+                          </div>
+
+                          <h5 className="text-base sm:text-lg font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors leading-snug">
+                            {sub.title}
+                          </h5>
+
+                          <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                            {sub.cardDescription || cardDescriptions[sub.id]}
+                          </p>
+
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {subTechs.map((tech) => (
+                              <span
+                                key={tech}
+                                className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#0F172A]/90 border border-slate-800 text-[#CBD5E1]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                            {subRemaining > 0 && (
+                              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#0F172A]/90 border border-slate-800/60 text-[#94A3B8]">
+                                +{subRemaining}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenSubProject(sub)}
+                            className="btn-glass-action inline-flex items-center gap-2 px-4 py-2 rounded-full font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                          >
+                            <span>View Project</span>
+                            <i className="bi bi-arrow-right text-xs" />
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

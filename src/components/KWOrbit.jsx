@@ -232,7 +232,7 @@ export default function KWOrbit({ isHidden, onNavigate }) {
                   <div className="text-xs font-semibold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors">
                     Explore Projects
                   </div>
-                  <div className="text-[10px] text-[#94A3B8]">6 verified implementations</div>
+                  <div className="text-[10px] text-[#94A3B8]">5 verified implementations</div>
                 </div>
               </div>
               <i className="bi bi-chevron-right text-xs text-[#94A3B8] group-hover:text-[#38BDF8] group-hover:translate-x-0.5 transition-all" />
