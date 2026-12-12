@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useId, useCallback } from 'react'
-import { projectsData } from '../data/portfolioData'
+import { projectsData, ongoingProjectsData } from '../data/portfolioData'
 
 const FEATURED_ORDER = ['cinnamon-bistro', 'unistay', 'salon-sanaru']
 const MORE_ORDER = ['facility-breach', 'distributed-payment']
@@ -88,6 +88,14 @@ export default function Projects({ onModalStateChange }) {
 
   // Only introduce Show More / Show Less when additional list exceeds 5 projects
   const displayedMore = allMore.length > 5 && !showAllMore ? allMore.slice(0, 5) : allMore
+
+  // 3. Ongoing / In-Development projects (filtered by selectedCategory)
+  const filteredOngoing =
+    selectedCategory === 'All'
+      ? ongoingProjectsData
+      : ongoingProjectsData.filter(
+          (p) => p.category === selectedCategory || p.categories?.includes(selectedCategory)
+        )
 
   const handleOpenModal = (project, e) => {
     lastActiveElementRef.current = e?.currentTarget || document.activeElement
@@ -297,9 +305,75 @@ export default function Projects({ onModalStateChange }) {
           </div>
         )}
 
+        {/* ONGOING PROJECT SECTION: Confidential / In-Progress Highlight */}
+        {filteredOngoing.length > 0 && (
+          <div className={allFeatured.length > 0 ? 'mt-12 sm:mt-14' : ''}>
+            <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#818CF8] animate-pulse" />
+              <h3 className="text-xs font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">
+                Ongoing Project
+              </h3>
+              <div className="h-px bg-slate-800/90 flex-1 ml-2" />
+            </div>
+
+            <div className="space-y-4">
+              {filteredOngoing.map((project) => (
+                <div
+                  key={project.id}
+                  className="glass-card rounded-2xl p-6 sm:p-7 relative group overflow-hidden"
+                >
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] uppercase tracking-wider font-bold text-[#38BDF8] bg-[#38BDF8]/10 px-2.5 py-0.5 rounded-full border border-[#38BDF8]/25">
+                          {project.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest font-semibold px-2.5 py-0.5 rounded-full border border-[#818CF8]/35 bg-[#818CF8]/10 text-[#A5B4FC]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#818CF8] animate-pulse" />
+                          {project.status}
+                        </span>
+                        <span className="text-xs font-semibold text-[#7DD3FC]">
+                          · {project.role}
+                        </span>
+                      </div>
+
+                      <h4 className="text-lg sm:text-xl font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors leading-snug">
+                        {project.title}
+                      </h4>
+
+                      <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-4xl">
+                        {project.description}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1.5">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-[#060B16]/75 border border-slate-800 text-[#CBD5E1]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Confidential / Coming Soon Status Pill */}
+                    <div className="shrink-0 pt-1 md:pt-0">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-700/80 bg-[#060B16]/75 text-xs font-mono text-[#94A3B8]">
+                        <i className="bi bi-lock text-[#818CF8]" aria-hidden="true" />
+                        <span>Private · Details Coming Soon</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* MORE PROJECTS SECTION: Compact Horizontal Rows */}
         {allMore.length > 0 && (
-          <div className={allFeatured.length > 0 ? 'mt-12 sm:mt-16' : ''}>
+          <div className={allFeatured.length > 0 || filteredOngoing.length > 0 ? 'mt-12 sm:mt-14' : ''}>
             {/* Subtle "More Projects" Heading */}
             <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
@@ -403,7 +477,7 @@ export default function Projects({ onModalStateChange }) {
         )}
 
         {/* Empty State: Shown when a category filter has no matching projects */}
-        {allFeatured.length === 0 && allMore.length === 0 && (
+        {allFeatured.length === 0 && allMore.length === 0 && filteredOngoing.length === 0 && (
           <div className="py-16 text-center glass-card rounded-2xl p-8 border border-[#2A3B52] max-w-md mx-auto">
             <div className="w-12 h-12 rounded-xl bg-[#162338] text-[#67D4ED] border border-[#2A3B52] flex items-center justify-center text-2xl mx-auto mb-3 shadow-xs">
               <i className="bi bi-folder2-open" aria-hidden="true" />

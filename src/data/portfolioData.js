@@ -480,6 +480,21 @@ export const projectsData = [
   },
 ]
 
+export const ongoingProjectsData = [
+  {
+    id: 'tourism-platform-ongoing',
+    title: 'Full-Stack Tourism & Trip-Planning Platform',
+    category: 'Full-Stack & Web',
+    categories: ['Full-Stack & Web', 'Cloud & Microservices'],
+    role: 'Full-Stack Developer',
+    status: 'In Progress',
+    isPrivate: true,
+    description:
+      'Currently engineering a full-stack tourism, transport, and accommodation platform featuring interactive map-based trip planning, multi-role partner workflows, centralized payment handling, and automated quality testing. Full project details will be published upon completion.',
+    technologies: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Tailwind CSS', 'Docker'],
+  },
+]
+
 export const certificationsData = [
   {
     id: 'ibm-cloud-computing-fundamentals',
