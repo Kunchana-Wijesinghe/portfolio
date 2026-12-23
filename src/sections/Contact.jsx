@@ -11,15 +11,6 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2500)
   }
 
-  const handleScrollToTop = (e) => {
-    e.preventDefault()
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReduced ? 'auto' : 'smooth',
-    })
-  }
-
   return (
     <footer id="contact" className="py-16 sm:py-20 relative bg-section-main border-t border-slate-800/80 overflow-hidden">
       {/* Background Watermark */}
@@ -296,130 +287,14 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Elegant 4-Column Glass Footer Panel (Rounded Top Corners) */}
-        <div className="mt-14 sm:mt-20 rounded-t-3xl sm:rounded-t-[36px] rounded-b-xl sm:rounded-b-2xl border border-slate-800 bg-gradient-to-b from-[#0F172A]/90 to-[#060B16]/95 backdrop-blur-md p-7 sm:p-9 lg:p-10 shadow-2xl relative overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* 1. Identity — widest column */}
-            <div className="sm:col-span-2 lg:col-span-5 space-y-2">
-              <h3 className="text-xl sm:text-2xl font-bold text-[#F8FAFC] tracking-tight">
-                {personalInfo.name}
-              </h3>
-              <p className="text-xs sm:text-sm font-mono text-[#38BDF8] font-medium">
-                {personalInfo.subtitle || 'Computer Science Undergraduate'}
-              </p>
-              <p className="text-xs sm:text-sm text-[#CBD5E1] pt-1.5 leading-relaxed max-w-sm">
-                Building applications and exploring software quality, cloud deployment and distributed systems.
-              </p>
-            </div>
-
-            {/* 2. Explore */}
-            <div className="lg:col-span-2">
-              <span className="text-xs font-mono text-[#38BDF8] uppercase tracking-wider block mb-3.5 font-semibold">
-                Explore
-              </span>
-              <ul className="space-y-2 text-xs sm:text-sm text-[#CBD5E1]">
-                <li>
-                  <a href="#about" className="hover:text-[#38BDF8] transition-colors">
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a href="#skills" className="hover:text-[#38BDF8] transition-colors">
-                    Skills
-                  </a>
-                </li>
-                <li>
-                  <a href="#resume" className="hover:text-[#38BDF8] transition-colors">
-                    Resume
-                  </a>
-                </li>
-                <li>
-                  <a href="#portfolio" className="hover:text-[#38BDF8] transition-colors">
-                    Projects
-                  </a>
-                </li>
-                <li>
-                  <a href="#certifications" className="hover:text-[#38BDF8] transition-colors">
-                    Certifications
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="hover:text-[#38BDF8] transition-colors">
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* 3. Connect */}
-            <div className="lg:col-span-3">
-              <span className="text-xs font-mono text-[#38BDF8] uppercase tracking-wider block mb-3.5 font-semibold">
-                Connect
-              </span>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#CBD5E1]">
-                <li>
-                  <a
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-[#38BDF8] transition-colors group"
-                  >
-                    <i className="bi bi-linkedin contact-channel-icon text-[#38BDF8] text-sm shrink-0" />
-                    <span>LinkedIn</span>
-                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={personalInfo.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-[#38BDF8] transition-colors group"
-                  >
-                    <i className="bi bi-github contact-channel-icon text-[#38BDF8] text-sm shrink-0" />
-                    <span>GitHub</span>
-                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${personalInfo.email}`}
-                    className="inline-flex items-center gap-2 hover:text-[#38BDF8] transition-colors group"
-                  >
-                    <i className="bi bi-envelope contact-channel-icon text-[#38BDF8] text-sm shrink-0" />
-                    <span>Email</span>
-                    <span className="text-[10px] text-[#94A3B8] group-hover:text-[#38BDF8] transition-colors">↗</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* 4. Back to top */}
-            <div className="lg:col-span-2 flex flex-col items-start lg:items-end justify-start pt-1">
-              <a
-                href="#top"
-                onClick={handleScrollToTop}
-                className="w-11 h-11 rounded-full border border-slate-700/80 bg-[#060B16]/75 hover:bg-[#0F172A] hover:border-[#38BDF8]/60 text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all group shadow-sm focus:outline-none focus:ring-2 focus:ring-[#38BDF8] focus:ring-offset-2 focus:ring-offset-[#0F172A]"
-                aria-label="Back to top"
-                title="Back to top"
-              >
-                <span className="text-base font-bold group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↑</span>
-              </a>
-              <span className="text-[10px] font-mono text-[#94A3B8] uppercase tracking-wider mt-2">
-                Back to top
-              </span>
-            </div>
-          </div>
-
-          {/* Bottom Row */}
-          <div className="mt-8 pt-5 border-t border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#94A3B8]">
-            <p className="text-center sm:text-left">
-              © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-            </p>
-            <p className="text-center sm:text-right">
-              {personalInfo.location} · GMT +5:30
-            </p>
-          </div>
+        {/* Minimal Split Footer */}
+        <div className="mt-12 sm:mt-16 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[13px] font-sans text-[#94A3B8]">
+          <p className="text-[#94A3B8]">
+            © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
+          </p>
+          <p className="text-[#94A3B8]">
+            Built for GitHub Pages · Dark glass-morphism theme
+          </p>
         </div>
       </div>
     </footer>
