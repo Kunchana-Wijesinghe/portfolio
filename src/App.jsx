@@ -10,6 +10,7 @@ import Certifications from './sections/Certifications'
 import Contact from './sections/Contact'
 import IntroOverlay from './components/IntroOverlay'
 import KWOrbit from './components/KWOrbit'
+import Snowfall from './components/Snowfall'
 
 export default function App() {
   const [isIntroActive, setIsIntroActive] = useState(() => {
@@ -48,6 +49,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#060B16] text-[#F8FAFC] flex flex-col font-sans selection:bg-[#38BDF8] selection:text-[#060B16]">
+      {/* Subtle Seasonal Snowfall (December) */}
+      <Snowfall />
+
       {/* KW System Boot Intro Overlay */}
       {isIntroActive && (
         <IntroOverlay onComplete={handleIntroComplete} />
@@ -74,7 +78,7 @@ export default function App() {
         {/* Floating Glass Navigation Bar */}
         <Navbar />
 
-        <main id="main-content" className="flex-1 w-full min-w-0">
+        <main id="main-content" className="flex-1 w-full min-w-0 lg:pl-[290px] xl:pl-[310px]">
           {/* Hero Section */}
           <Hero />
 

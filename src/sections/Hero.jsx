@@ -67,7 +67,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-28 sm:pt-32 lg:pt-28 pb-16 lg:pb-16 flex items-center justify-center bg-section-main overflow-hidden w-full max-w-full text-left"
+      className="relative min-h-screen pt-24 sm:pt-28 lg:pt-12 pb-16 lg:pb-16 flex items-center justify-center bg-section-main overflow-hidden w-full max-w-full text-left"
     >
       <div id="top" className="absolute top-0" />
 
@@ -205,16 +205,16 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Simplified Portrait Showcase */}
+          {/* Right Column: Portrait Showcase + Compact Snapshot Strip */}
           <div className="lg:col-span-5 w-full min-w-0 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[280px] sm:max-w-xs md:max-w-sm">
+            <div className="relative w-full max-w-[290px] sm:max-w-xs md:max-w-[330px] space-y-3">
 
               {/* Soft Ambient Glow */}
               <div className="absolute -inset-2 bg-gradient-to-tr from-[#38BDF8]/20 via-[#818CF8]/15 to-transparent rounded-[28px] blur-2xl opacity-75 pointer-events-none" />
 
               {/* Clean Framed Glass Card */}
-              <div className="relative rounded-3xl p-2.5 bg-gradient-to-b from-[#0F172A]/90 to-[#060B16]/90 border border-slate-700/60 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.9)] backdrop-blur-md">
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/4.8] bg-[#060B16]">
+              <div className="relative rounded-3xl p-2 bg-gradient-to-b from-[#0F172A]/90 to-[#060B16]/90 border border-slate-700/60 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.9)] backdrop-blur-md">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/4] bg-[#060B16]">
                   <img
                     src={profilePhoto}
                     alt={personalInfo.name}
@@ -222,7 +222,27 @@ export default function Hero() {
                   />
 
                   {/* Subtle bottom vignette to softly ground the photo */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#060B16]/70 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060B16]/75 via-transparent to-transparent pointer-events-none" />
+                </div>
+              </div>
+
+              {/* Compact Profile Snapshot Card */}
+              <div className="relative glass-card rounded-2xl p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono font-semibold text-[#F8FAFC]">Profile Snapshot</span>
+                  <span className="font-mono text-[11px] text-[#38BDF8] bg-[#38BDF8]/10 px-2 py-0.5 rounded-full border border-[#38BDF8]/25">
+                    SLIIT · Year 3
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {['React', 'Spring Boot', 'ASP.NET Core', 'Docker'].map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#060B16]/75 border border-slate-800 text-[#CBD5E1]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
 

@@ -21,7 +21,7 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contact" className="py-20 sm:py-24 relative bg-section-main border-t border-slate-800/80 overflow-hidden">
+    <footer id="contact" className="py-16 sm:py-20 relative bg-section-main border-t border-slate-800/80 overflow-hidden">
       {/* Background Watermark */}
       <div className="section-watermark">CONTACT</div>
 
@@ -48,16 +48,17 @@ export default function Contact() {
           {/* Left Column: Headline, Introductory Paragraph & Action */}
           <div className="lg:col-span-6 min-w-0 flex flex-col justify-between pt-1">
             <div>
-              {/* Tag / Number */}
-              <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-4 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
-                <span>07 / CONTACT</span>
-              </div>
+              {/* Tag / Number & Availability Indicator stacked cleanly */}
+              <div className="flex flex-col items-start gap-2.5 mb-5">
+                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
+                  <span>07 / CONTACT</span>
+                </div>
 
-              {/* Availability Indicator */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 mb-6 backdrop-blur-sm">
-                <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-                <span className="text-xs text-[#CBD5E1] font-mono">Available for meaningful opportunities</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 backdrop-blur-sm">
+                  <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+                  <span className="text-xs text-[#CBD5E1] font-mono">Available for meaningful opportunities</span>
+                </div>
               </div>
 
               {/* Scaled Headline (strong visual hierarchy without excessive scale) */}

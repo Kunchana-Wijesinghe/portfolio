@@ -33,13 +33,13 @@ export default function Capabilities() {
   ]
 
   return (
-    <section id="capabilities" className="py-24 sm:py-32 relative bg-section-main border-t border-slate-800/80 overflow-hidden text-left">
+    <section id="capabilities" className="py-16 sm:py-24 relative bg-section-main border-t border-slate-800/80 overflow-hidden text-left">
       {/* Background Watermark */}
       <div className="section-watermark">CAPABILITIES</div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-14 sm:mb-16">
+        <div className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>02 / Technical Capabilities</span>
@@ -47,31 +47,33 @@ export default function Capabilities() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
             Technical Capabilities
           </h2>
-          <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-4 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-3 leading-relaxed">
             Applied competencies and engineering domains developed across university coursework and verified projects
           </p>
         </div>
 
-        {/* Vertically Stacked Continuous List */}
-        <div className="divide-y divide-slate-800/80 border-y border-slate-800/80">
-          {capabilities.map((capability) => (
+        {/* Bento Card Grid (Zero empty slots: 3+2 on xl, 2+2+1 full-span on md) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-5 sm:gap-6">
+          {capabilities.map((capability, idx) => (
             <div
               key={capability.id}
-              className="py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-xl grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-8 items-center hover:bg-white/[0.025] transition-colors duration-200 group"
+              className={`glass-card rounded-2xl p-6 flex flex-col justify-between group hover:-translate-y-1 relative overflow-hidden ${
+                idx < 3
+                  ? 'xl:col-span-2'
+                  : idx === 4
+                  ? 'md:col-span-2 xl:col-span-3'
+                  : 'xl:col-span-3'
+              }`}
             >
-              {/* Left on Desktop: Title & Icon */}
-              <div className="md:col-span-5 flex items-center gap-3.5">
-                <div className="w-9 h-9 rounded-lg bg-[#0F172A] border border-slate-800 group-hover:border-[#38BDF8]/40 flex items-center justify-center shrink-0 transition-colors shadow-xs">
-                  <i className={`bi ${capability.icon} capability-icon text-base`} />
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#38BDF8]/60 to-[#818CF8]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#38BDF8]/15 to-[#818CF8]/15 border border-[#38BDF8]/30 group-hover:border-[#38BDF8]/60 flex items-center justify-center mb-4 transition-colors shadow-xs">
+                  <i className={`bi ${capability.icon} capability-icon text-lg`} />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors tracking-tight">
                   {capability.title}
                 </h3>
-              </div>
-
-              {/* Right on Desktop / Below on Mobile: Description */}
-              <div className="md:col-span-7">
-                <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed mt-2">
                   {capability.description}
                 </p>
               </div>

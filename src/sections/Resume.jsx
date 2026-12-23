@@ -102,13 +102,13 @@ export default function Resume() {
   ]
 
   return (
-    <section id="resume" className="py-24 sm:py-32 relative bg-section-main border-t border-slate-800/80 overflow-hidden text-left">
+    <section id="resume" className="py-16 sm:py-24 relative bg-section-main border-t border-slate-800/80 overflow-hidden text-left">
       {/* Background Watermark */}
       <div className="section-watermark">RESUME</div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-14 sm:mb-16">
+        <div className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>04 / Education &amp; Leadership</span>
@@ -243,11 +243,17 @@ export default function Resume() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-            {leadershipEntries.map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-6 items-stretch">
+            {leadershipEntries.map((item, idx) => (
               <div
                 key={item.id}
-                className="glass-card rounded-2xl p-6 hover:-translate-y-0.5 flex flex-col justify-between group"
+                className={`glass-card rounded-2xl p-6 hover:-translate-y-0.5 flex flex-col justify-between group ${
+                  idx < 3
+                    ? 'xl:col-span-2'
+                    : idx === 4
+                    ? 'md:col-span-2 xl:col-span-3'
+                    : 'xl:col-span-3'
+                }`}
               >
                 <div>
                   <h4 className="text-base sm:text-lg font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors leading-snug">

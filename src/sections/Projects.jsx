@@ -181,13 +181,13 @@ export default function Projects({ onModalStateChange }) {
   }, [activeModalProject, handleCloseModal])
 
   return (
-    <section id="portfolio" className="py-24 sm:py-32 relative bg-section-alt border-t border-slate-800/80 overflow-hidden">
+    <section id="portfolio" className="py-16 sm:py-24 relative bg-section-alt border-t border-slate-800/80 overflow-hidden">
       {/* Background Watermark */}
       <div className="section-watermark">PROJECTS</div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-12 sm:mb-14">
+        <div className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>05 / Selected Implementations</span>
@@ -220,7 +220,7 @@ export default function Projects({ onModalStateChange }) {
 
         {/* FEATURED PROJECTS CARDS: 3 columns desktop, 2 tablet, 1 mobile */}
         {allFeatured.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7 items-stretch">
             {allFeatured.map((project) => {
               const techs = cardTechnologies[project.id] || project.technologies.slice(0, 4)
               const remainingCount = project.technologies.length - techs.length
@@ -260,7 +260,7 @@ export default function Projects({ onModalStateChange }) {
                   {/* Card Bottom: Technology Tags & Action Links */}
                   <div className="pt-4 border-t border-slate-800/90 mt-5 space-y-3.5">
                     {/* Compact Technology Tags (up to 4 prioritized chips) */}
-                    <div className="flex flex-wrap gap-1.5 min-h-[44px] items-start">
+                    <div className="flex flex-wrap gap-1.5 items-center">
                       {techs.map((tech) => (
                         <span
                           key={tech}
@@ -394,8 +394,8 @@ export default function Projects({ onModalStateChange }) {
                     key={project.id}
                     className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-6 hover:bg-white/[0.025] transition-colors group"
                   >
-                    {/* Left/Middle: Title & Role, One-line summary */}
-                    <div className="flex-1 min-w-0 space-y-1">
+                    {/* Left/Middle: Title & Role, One-line summary, Tech chips */}
+                    <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                         <h4
                           onClick={(e) => handleOpenModal(project, e)}
@@ -411,12 +411,9 @@ export default function Projects({ onModalStateChange }) {
                       <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed max-w-3xl">
                         {cardDescriptions[project.id] || project.cardDescription}
                       </p>
-                    </div>
 
-                    {/* Right on Desktop / Stacked on Mobile: Tech Tags & Action Buttons */}
-                    <div className="flex flex-wrap items-center justify-between md:justify-end gap-3 sm:gap-4 w-full md:w-auto md:shrink-0 pt-2 md:pt-0">
                       {/* Up to 3 Technology Chips + N */}
-                      <div className="flex flex-wrap gap-1.5 items-center">
+                      <div className="flex flex-wrap gap-1.5 items-center pt-1">
                         {rowTechs.map((t) => (
                           <span
                             key={t}
@@ -431,29 +428,29 @@ export default function Projects({ onModalStateChange }) {
                           </span>
                         )}
                       </div>
+                    </div>
 
-                      {/* Action Links */}
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={(e) => handleOpenModal(project, e)}
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#38BDF8] hover:text-[#7DD3FC] group/btn transition-colors cursor-pointer py-1"
-                        >
-                          <span>View Details</span>
-                          <i className="bi bi-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform" />
-                        </button>
+                    {/* Right on Desktop / Stacked on Mobile: Action Buttons */}
+                    <div className="flex items-center gap-3 w-full md:w-auto md:shrink-0 pt-2 md:pt-0">
+                      <button
+                        type="button"
+                        onClick={(e) => handleOpenModal(project, e)}
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#38BDF8] hover:text-[#7DD3FC] group/btn transition-colors cursor-pointer py-1"
+                      >
+                        <span>View Details</span>
+                        <i className="bi bi-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform" />
+                      </button>
 
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#F8FAFC] px-3 py-1.5 rounded-lg bg-[#060B16]/75 border border-slate-800 hover:border-[#38BDF8]/45 hover:bg-[#0F172A] transition-all"
-                          aria-label={`GitHub repository for ${project.title}`}
-                        >
-                          <i className="bi bi-github project-github-icon text-sm text-[#38BDF8]" aria-hidden="true" />
-                          <span>GitHub</span>
-                        </a>
-                      </div>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:text-[#F8FAFC] px-3 py-1.5 rounded-lg bg-[#060B16]/75 border border-slate-800 hover:border-[#38BDF8]/45 hover:bg-[#0F172A] transition-all"
+                        aria-label={`GitHub repository for ${project.title}`}
+                      >
+                        <i className="bi bi-github project-github-icon text-sm text-[#38BDF8]" aria-hidden="true" />
+                        <span>GitHub</span>
+                      </a>
                     </div>
                   </div>
                 )

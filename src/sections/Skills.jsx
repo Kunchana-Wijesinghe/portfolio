@@ -171,13 +171,13 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-24 sm:py-32 relative bg-section-alt border-t border-slate-800/80 overflow-hidden text-left">
+    <section id="skills" className="py-16 sm:py-24 relative bg-section-alt border-t border-slate-800/80 overflow-hidden text-left">
       {/* Background Watermark */}
       <div className="section-watermark">SKILLS</div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-14 sm:mb-16">
+        <div className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>03 / Technical Inventory</span>
@@ -185,45 +185,44 @@ export default function Skills() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F8FAFC] tracking-tight">
             Technical Skills
           </h2>
-          <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-4 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-3 leading-relaxed">
             Comprehensive technical inventory across full-stack engineering, cloud infrastructure, and systems
           </p>
         </div>
 
-        {/* Vertically Stacked Continuous List */}
-        <div className="divide-y divide-slate-800/80 border-y border-slate-800/80">
+        {/* Bento Card Grid (12 total cells: 8 single + 2 double = 4 full rows on xl) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 items-stretch">
           {skillCategories.map((category) => (
             <div
               key={category.id}
-              className="py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-xl grid grid-cols-1 md:grid-cols-12 gap-3.5 md:gap-8 items-start hover:bg-white/[0.02] transition-colors duration-200 group"
+              className={`glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between group hover:-translate-y-0.5 ${
+                category.isGrouped || category.id === 'tools' ? 'md:col-span-2' : ''
+              }`}
             >
-              {/* Category Title & Icon on the Left */}
-              <div className="md:col-span-4 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#0F172A] border border-slate-800 group-hover:border-[#38BDF8]/40 flex items-center justify-center shrink-0 transition-colors">
-                  <i className={`bi ${category.icon} skill-category-icon text-sm`} />
+              <div>
+                {/* Category Header */}
+                <div className="flex items-center gap-3 pb-3.5 mb-4 border-b border-slate-800/90">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#38BDF8]/15 to-[#818CF8]/15 border border-[#38BDF8]/30 group-hover:border-[#38BDF8]/60 flex items-center justify-center shrink-0 transition-colors">
+                    <i className={`bi ${category.icon} skill-category-icon text-sm`} />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors tracking-tight">
+                    {category.name}
+                  </h3>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#F8FAFC] group-hover:text-[#38BDF8] transition-colors tracking-tight">
-                  {category.name}
-                </h3>
-              </div>
 
-              {/* Technology Chips on the Right */}
-              <div className="md:col-span-8">
+                {/* Technology Chips */}
                 {category.isGrouped ? (
-                  <div className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {category.subgroups.map((subgroup) => (
-                      <div
-                        key={subgroup.label}
-                        className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3"
-                      >
-                        <span className="text-xs font-mono font-semibold text-[#38BDF8] uppercase tracking-wider shrink-0 sm:w-16 sm:py-1">
-                          {subgroup.label}:
+                      <div key={subgroup.label} className="space-y-2.5">
+                        <span className="text-xs font-mono font-semibold text-[#38BDF8] uppercase tracking-wider block">
+                          {subgroup.label}
                         </span>
-                        <div className="flex flex-wrap gap-2 flex-1 min-w-0">
+                        <div className="flex flex-wrap gap-1.5">
                           {subgroup.skills.map((skill) => (
                             <span
                               key={skill.name}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#0F172A]/85 border border-slate-800 text-[#CBD5E1] hover:border-[#38BDF8]/45 hover:bg-[#1E293B]/70 hover:text-[#F8FAFC] hover:-translate-y-0.5 transition-all duration-150 leading-tight shadow-xs"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#060B16]/75 border border-slate-800 text-[#CBD5E1] hover:border-[#38BDF8]/45 hover:bg-[#0F172A] hover:text-[#F8FAFC] transition-colors leading-tight"
                             >
                               <i className={`bi ${skill.icon} skill-chip-icon text-[11px] shrink-0`} />
                               <span>{skill.name}</span>
@@ -234,11 +233,11 @@ export default function Skills() {
                     ))}
                   </div>
                 ) : (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {category.skills.map((skill) => (
                       <span
                         key={skill.name}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#0F172A]/85 border border-slate-800 text-[#CBD5E1] hover:border-[#38BDF8]/45 hover:bg-[#1E293B]/70 hover:text-[#F8FAFC] hover:-translate-y-0.5 transition-all duration-150 leading-tight shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#060B16]/75 border border-slate-800 text-[#CBD5E1] hover:border-[#38BDF8]/45 hover:bg-[#0F172A] hover:text-[#F8FAFC] transition-colors leading-tight"
                       >
                         <i className={`bi ${skill.icon} skill-chip-icon text-[11px] shrink-0`} />
                         <span>{skill.name}</span>

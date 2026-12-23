@@ -73,9 +73,9 @@ export default function Certifications({ onModalStateChange }) {
   }, [activeModalCert, handleCloseModal])
 
   return (
-    <section id="certifications" className="py-24 sm:py-32 relative bg-section-main border-t border-slate-800/80 overflow-hidden text-left">
-      {/* Decorative Background Watermark moved ~40px upward with slightly reduced opacity */}
-      <div className="section-watermark -top-6 sm:-top-8 opacity-60" aria-hidden="true">
+    <section id="certifications" className="py-16 sm:py-24 relative bg-section-main border-t border-slate-800/80 overflow-hidden text-left">
+      {/* Decorative Background Watermark */}
+      <div className="section-watermark" aria-hidden="true">
         CREDENTIALS
       </div>
 
