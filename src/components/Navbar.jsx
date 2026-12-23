@@ -90,16 +90,16 @@ export default function Navbar() {
             </a>
 
             {/* Quick Social Links */}
-            <div className="flex items-center gap-2 pb-4 border-b border-slate-800/90">
+            <div className="flex items-center gap-2.5 pb-4 border-b border-slate-800/90">
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
                 title="GitHub"
-                className="w-9 h-9 rounded-xl bg-[#060B16]/70 border border-slate-800 hover:border-[#38BDF8]/45 hover:bg-[#0F172A] text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-9 h-9 rounded-xl bg-[#0F172A]/90 border border-slate-700/80 hover:border-[#38BDF8]/60 hover:bg-[#1E293B] text-[#E2E8F0] hover:text-[#38BDF8] flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-xs"
               >
-                <i className="bi bi-github text-base" />
+                <i className="bi bi-github sidebar-social-icon text-base" aria-hidden="true" />
               </a>
               <a
                 href={personalInfo.linkedin}
@@ -107,17 +107,17 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
                 title="LinkedIn"
-                className="w-9 h-9 rounded-xl bg-[#060B16]/70 border border-slate-800 hover:border-[#38BDF8]/45 hover:bg-[#0F172A] text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-9 h-9 rounded-xl bg-[#0F172A]/90 border border-slate-700/80 hover:border-[#38BDF8]/60 hover:bg-[#1E293B] text-[#E2E8F0] hover:text-[#38BDF8] flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-xs"
               >
-                <i className="bi bi-linkedin text-base" />
+                <i className="bi bi-linkedin sidebar-social-icon text-base" aria-hidden="true" />
               </a>
               <a
                 href="#contact"
                 aria-label="Contact Section"
                 title="Contact"
-                className="w-9 h-9 rounded-xl bg-[#060B16]/70 border border-slate-800 hover:border-[#38BDF8]/45 hover:bg-[#0F172A] text-[#CBD5E1] hover:text-[#38BDF8] flex items-center justify-center transition-all hover:-translate-y-0.5"
+                className="w-9 h-9 rounded-xl bg-[#0F172A]/90 border border-slate-700/80 hover:border-[#38BDF8]/60 hover:bg-[#1E293B] text-[#E2E8F0] hover:text-[#38BDF8] flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-xs"
               >
-                <i className="bi bi-envelope text-base" />
+                <i className="bi bi-envelope sidebar-social-icon text-base" aria-hidden="true" />
               </a>
             </div>
 
@@ -135,7 +135,7 @@ export default function Navbar() {
                         : 'text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/[0.04] hover:translate-x-0.5 border-transparent font-medium'
                     }`}
                   >
-                    <i className={`bi ${link.icon} text-base w-4 text-center ${isActive ? 'text-[#38BDF8]' : 'text-[#38BDF8]/80'}`} />
+                    <i className={`bi ${link.icon} sidebar-icon text-base shrink-0`} aria-hidden="true" />
                     <span>{link.name}</span>
                   </a>
                 )

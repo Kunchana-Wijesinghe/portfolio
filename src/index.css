@@ -118,6 +118,27 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 0;
 }
 
+/* Sidebar Section-Scoped Icons */
+aside .sidebar-icon {
+  color: #38BDF8;
+  -webkit-text-fill-color: #38BDF8;
+  opacity: 1;
+  line-height: 1;
+}
+
+aside .sidebar-social-icon {
+  color: #E2E8F0;
+  -webkit-text-fill-color: #E2E8F0;
+  opacity: 1;
+  line-height: 1;
+  transition: color 0.18s ease, -webkit-text-fill-color 0.18s ease;
+}
+
+aside a:hover .sidebar-social-icon {
+  color: #38BDF8;
+  -webkit-text-fill-color: #38BDF8;
+}
+
 /* Technical Capabilities Section-Scoped Icons */
 #capabilities .capability-icon {
   color: #38BDF8;
