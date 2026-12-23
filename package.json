@@ -8,8 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "npx gh-pages -d dist -r https://github.com/Kunchana-Wijesinghe/Kunchana-Wijesinghe.github.io.git -b main"
+    "deploy": "npm run deploy:root && npm run deploy:portfolio",
+    "deploy:root": "vite build --base=/ && npx gh-pages -d dist -r https://github.com/Kunchana-Wijesinghe/Kunchana-Wijesinghe.github.io.git -b main",
+    "deploy:portfolio": "vite build --base=/portfolio/ && npx gh-pages -d dist"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
