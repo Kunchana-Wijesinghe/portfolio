@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useId, useCallback } from 'react'
 import { certificationsData, currentlyLearningData } from '../data/portfolioData'
+import Reveal from '../components/Reveal'
 
 export default function Certifications({ onModalStateChange }) {
   const [activeModalCert, setActiveModalCert] = useState(null)
@@ -82,7 +83,7 @@ export default function Certifications({ onModalStateChange }) {
       {/* Content Container matches Projects grid width (max-w-7xl) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Centered Section Header with reduced gap */}
-        <div className="text-center mb-8 sm:mb-10">
+        <Reveal className="text-center mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-2.5 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>06 / CERTIFICATIONS &amp; DIGITAL CREDENTIALS</span>
@@ -93,10 +94,10 @@ export default function Certifications({ onModalStateChange }) {
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-2.5 leading-relaxed">
             Credentials earned through structured learning and practical assessments.
           </p>
-        </div>
+        </Reveal>
 
         {/* 1. COMPLETED CREDENTIALS LIST */}
-        <div className="space-y-5 sm:space-y-6">
+        <Reveal delay={60} className="space-y-5 sm:space-y-6">
           {certificationsData.map((cert) => {
             const cardSkills = cert.cardSkills || cert.skills.slice(0, 4)
 
@@ -201,11 +202,11 @@ export default function Certifications({ onModalStateChange }) {
               </div>
             )
           })}
-        </div>
+        </Reveal>
 
         {/* 2. CURRENTLY LEARNING SECTION */}
         {currentlyLearningData && currentlyLearningData.length > 0 && (
-          <div className="mt-8 sm:mt-10">
+          <Reveal delay={100} className="mt-8 sm:mt-10">
             {/* Subtle "Currently Learning" Section Subheading */}
             <div className="flex items-center gap-2.5 mb-3.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#818CF8] animate-pulse" />
@@ -281,7 +282,7 @@ export default function Certifications({ onModalStateChange }) {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         )}
       </div>
 

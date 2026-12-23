@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useId, useCallback } from 'react'
 import { projectsData, ongoingProjectsData } from '../data/portfolioData'
+import Reveal from '../components/Reveal'
 
 const FEATURED_ORDER = ['cinnamon-bistro', 'unistay', 'salon-sanaru']
 const MORE_ORDER = ['facility-breach', 'distributed-payment']
@@ -187,7 +188,7 @@ export default function Projects({ onModalStateChange }) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-12">
+        <Reveal className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>05 / Selected Implementations</span>
@@ -198,7 +199,7 @@ export default function Projects({ onModalStateChange }) {
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-4 leading-relaxed">
             Verified academic engineering projects, quality pipelines, and systems implementations
           </p>
-        </div>
+        </Reveal>
 
         {/* Category Filters */}
         <div className="flex flex-wrap justify-center gap-2 mb-10 sm:mb-12">
@@ -220,7 +221,7 @@ export default function Projects({ onModalStateChange }) {
 
         {/* FEATURED PROJECTS CARDS: 3 columns desktop, 2 tablet, 1 mobile */}
         {allFeatured.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+          <Reveal delay={60} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7 items-stretch">
             {allFeatured.map((project) => {
               const techs = cardTechnologies[project.id] || project.technologies.slice(0, 4)
               const remainingCount = project.technologies.length - techs.length
@@ -302,12 +303,12 @@ export default function Projects({ onModalStateChange }) {
                 </div>
               )
             })}
-          </div>
+          </Reveal>
         )}
 
         {/* ONGOING PROJECT SECTION: Confidential / In-Progress Highlight */}
         {filteredOngoing.length > 0 && (
-          <div className={allFeatured.length > 0 ? 'mt-12 sm:mt-14' : ''}>
+          <Reveal delay={80} className={allFeatured.length > 0 ? 'mt-12 sm:mt-14' : ''}>
             <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-[#818CF8] animate-pulse" />
               <h3 className="text-xs font-mono uppercase tracking-widest text-[#38BDF8] font-semibold">
@@ -368,12 +369,12 @@ export default function Projects({ onModalStateChange }) {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         )}
 
         {/* MORE PROJECTS SECTION: Compact Horizontal Rows */}
         {allMore.length > 0 && (
-          <div className={allFeatured.length > 0 || filteredOngoing.length > 0 ? 'mt-12 sm:mt-14' : ''}>
+          <Reveal delay={100} className={allFeatured.length > 0 || filteredOngoing.length > 0 ? 'mt-12 sm:mt-14' : ''}>
             {/* Subtle "More Projects" Heading */}
             <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
@@ -470,7 +471,7 @@ export default function Projects({ onModalStateChange }) {
                 </button>
               </div>
             )}
-          </div>
+          </Reveal>
         )}
 
         {/* Empty State: Shown when a category filter has no matching projects */}

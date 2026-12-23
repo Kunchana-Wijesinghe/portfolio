@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { personalInfo } from '../data/portfolioData'
 import { handleCvDownload, CV_URL, CV_FILENAME } from '../utils/cv'
+import Reveal from '../components/Reveal'
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
@@ -37,7 +38,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Headline, Introductory Paragraph & Action */}
-          <div className="lg:col-span-6 min-w-0 flex flex-col justify-between pt-1">
+          <Reveal className="lg:col-span-6 min-w-0 flex flex-col justify-between pt-1">
             <div>
               {/* Tag / Number & Availability Indicator stacked cleanly */}
               <div className="flex flex-col items-start gap-2.5 mb-5">
@@ -77,10 +78,10 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Direct Channels List */}
-          <div className="lg:col-span-6 min-w-0 lg:pl-4">
+          <Reveal delay={80} className="lg:col-span-6 min-w-0 lg:pl-4">
             <div className="border-t lg:border-t-0 border-slate-800/90 pt-8 lg:pt-1">
               {/* Section Tag */}
               <div className="text-xs font-mono text-[#38BDF8] uppercase tracking-widest font-semibold mb-5">
@@ -284,7 +285,7 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Minimal Split Footer */}

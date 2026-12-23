@@ -1,3 +1,5 @@
+import Reveal from '../components/Reveal'
+
 export default function Capabilities() {
   const capabilities = [
     {
@@ -39,7 +41,7 @@ export default function Capabilities() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-12">
+        <Reveal className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>02 / Technical Capabilities</span>
@@ -50,13 +52,14 @@ export default function Capabilities() {
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-3 leading-relaxed">
             Applied competencies and engineering domains developed across university coursework and verified projects
           </p>
-        </div>
+        </Reveal>
 
         {/* Bento Card Grid (Zero empty slots: 3+2 on xl, 2+2+1 full-span on md) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-5 sm:gap-6">
           {capabilities.map((capability, idx) => (
-            <div
+            <Reveal
               key={capability.id}
+              delay={(idx % 3) * 70}
               className={`glass-card rounded-2xl p-6 flex flex-col justify-between group hover:-translate-y-1 relative overflow-hidden ${
                 idx < 3
                   ? 'xl:col-span-2'
@@ -77,7 +80,7 @@ export default function Capabilities() {
                   {capability.description}
                 </p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

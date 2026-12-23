@@ -1,5 +1,6 @@
 import { personalInfo, spokenLanguages } from '../data/portfolioData'
 import { handleCvDownload, CV_URL, CV_FILENAME } from '../utils/cv'
+import Reveal from '../components/Reveal'
 
 export default function About() {
 
@@ -23,7 +24,7 @@ export default function About() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Centered Section Header */}
-        <div className="text-center mb-10 sm:mb-12">
+        <Reveal className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>01 / About</span>
@@ -34,11 +35,11 @@ export default function About() {
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-3 leading-relaxed">
             Background, engineering focus, and academic journey at SLIIT
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Column: Biography, Details, Languages & Actions */}
-          <div className="lg:col-span-6 glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between">
+          <Reveal delay={60} className="lg:col-span-6 glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/50 to-transparent pointer-events-none" aria-hidden="true" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(56,189,248,0.06),transparent_50%)] pointer-events-none" aria-hidden="true" />
 
@@ -86,10 +87,10 @@ export default function About() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Personal Details + Focus Highlights Bento */}
-          <div className="lg:col-span-6 flex flex-col gap-5">
+          <Reveal delay={120} className="lg:col-span-6 flex flex-col gap-5">
             {/* 2-Card Engineering Focus Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {focusAreas.map((area) => (
@@ -151,7 +152,7 @@ export default function About() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

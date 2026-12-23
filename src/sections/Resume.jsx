@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import sliitLogo from '../assets/sliit-logo.svg'
 import richmondLogo from '../assets/richmond-logo.png'
+import Reveal from '../components/Reveal'
 
 export default function Resume() {
   const [isCourseworkOpen, setIsCourseworkOpen] = useState(false)
@@ -108,7 +109,7 @@ export default function Resume() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-12">
+        <Reveal className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>04 / Education &amp; Leadership</span>
@@ -119,7 +120,7 @@ export default function Resume() {
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-4 leading-relaxed">
             Education, academic coursework and leadership activities.
           </p>
-        </div>
+        </Reveal>
 
         {/* Band 1: Education (Top) */}
         <div>
@@ -245,8 +246,9 @@ export default function Resume() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-6 items-stretch">
             {leadershipEntries.map((item, idx) => (
-              <div
+              <Reveal
                 key={item.id}
+                delay={(idx % 3) * 60}
                 className={`glass-card rounded-2xl p-6 hover:-translate-y-0.5 flex flex-col justify-between group ${
                   idx < 3
                     ? 'xl:col-span-2'
@@ -276,7 +278,7 @@ export default function Resume() {
                 <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
                   {item.description}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

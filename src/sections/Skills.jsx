@@ -1,3 +1,5 @@
+import Reveal from '../components/Reveal'
+
 export default function Skills() {
   const skillCategories = [
     {
@@ -177,7 +179,7 @@ export default function Skills() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-12">
+        <Reveal className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#38BDF8] tracking-widest uppercase mb-3 px-3.5 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/70 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#818CF8]" />
             <span>03 / Technical Inventory</span>
@@ -188,13 +190,14 @@ export default function Skills() {
           <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto mt-3 leading-relaxed">
             Comprehensive technical inventory across full-stack engineering, cloud infrastructure, and systems
           </p>
-        </div>
+        </Reveal>
 
         {/* Bento Card Grid (12 total cells: 8 single + 2 double = 4 full rows on xl) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-          {skillCategories.map((category) => (
-            <div
+          {skillCategories.map((category, idx) => (
+            <Reveal
               key={category.id}
+              delay={(idx % 3) * 60}
               className={`glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between group hover:-translate-y-0.5 ${
                 category.isGrouped || category.id === 'tools' ? 'md:col-span-2' : ''
               }`}
@@ -246,7 +249,7 @@ export default function Skills() {
                   </div>
                 )}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
